@@ -122,6 +122,50 @@ const router = createRouter({
       name: 'product-public',
       component: () => import('../views/ProductPublicView.vue')
     },
+    // Área do Aluno
+    {
+      path: '/aluno/meus-cursos',
+      name: 'student-area',
+      component: () => import('../views/StudentAreaView.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/aluno/produto/:id',
+      name: 'student-product',
+      component: () => import('../views/StudentProductDetailView.vue'),
+      meta: { requiresAuth: true }
+    },
+    // Painéis do Produtor
+    {
+      path: '/produtor/inicio',
+      name: 'producer-dashboard',
+      component: () => import('../views/DashboardHomeView.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/produtor/vendas',
+      name: 'producer-sales',
+      component: () => import('../views/ProducerSalesView.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/produtor/produtos',
+      name: 'producer-products',
+      component: () => import('../views/ProductsView.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/produtor/ofertas',
+      name: 'producer-offers',
+      component: () => import('../views/OffersView.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/produtor/financeiro',
+      name: 'producer-financial',
+      component: () => import('../views/FinancialView.vue'),
+      meta: { requiresAuth: true }
+    },
     {
       path: '/:pathMatch(.*)*',
       name: 'not-found',

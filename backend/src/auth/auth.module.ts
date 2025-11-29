@@ -6,6 +6,9 @@ import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { JwtStrategy } from './strategies/jwt.strategy';
 import { UsersModule } from '../users/users.module';
+import { ValidationService } from './services/validation.service';
+import { CodeService } from './services/code.service';
+import { SessionService } from './services/session.service';
 
 @Module({
   imports: [
@@ -19,8 +22,8 @@ import { UsersModule } from '../users/users.module';
     }),
     UsersModule,
   ],
-  providers: [AuthService, JwtStrategy],
+  providers: [AuthService, JwtStrategy, ValidationService, CodeService, SessionService],
   controllers: [AuthController],
-  exports: [AuthService],
+  exports: [AuthService, ValidationService, CodeService, SessionService],
 })
 export class AuthModule {}

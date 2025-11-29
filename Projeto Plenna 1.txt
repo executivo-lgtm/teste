@@ -1,0 +1,1703 @@
+﻿Landingpage Plenna - Estrutura de navegação
+Landing Page e Estrutura de Navegação – Plenna 
+1. Estrutura geral 
+Cabeçalho fixo: sempre visível no topo, independente da rolagem ou da página. Itens do cabeçalho (da esquerda pra direita): 
+Logo Plenna (botão principal) 
+Clicável em qualquer página, leva sempre à página inicial da landing page. 
+Por que Plenna 
+Produtos 
+Taxas e Prazos 
+Quem Somos 
+Suporte 
+Entrar 
+Criar Conta (CTA destacado) 
+O cabeçalho é idêntico em todas as páginas, exceto na página de Suporte, que tem design próprio e sem o cabeçalho principal (apenas a logo no topo esquerdo com link pra home). 
+2. Página Principal (Home / Landing) 
+Função: dar a visão geral mais chamativa da Plenna, estética e emocional. 
+Estrutura base (como mostrado no protótipo plennahub.com): 
+Headline principal (“Venda parcelado, receba à vista e defina suas taxas.”) 
+Subheadline (“Expanda suas vendas para o mundo todo...”) 
+CTAs fixos: 
+“Saiba mais” → leva para “Por que Plenna”. 
+“Criar conta” → leva direto para a tela de cadastro. 
+Botão WhatsApp flutuante na lateral direita (link fixo pro suporte). 
+Rodapé com os CTAs repetidos ao final de cada bloco (“Saiba mais”, “Criar conta”). 
+3. “Por que Plenna” 
+Página completa dedicada aos diferenciais da marca.
+Estrutura: 
+Texto e imagens destacando inovação, globalidade, tecnologia e suporte humano. CTAs: 
+“Quero fazer parte da Plenna” → leva à página de cadastro. 
+Sem mini-abas (diferente da página de Produtos). 
+Sem seta abaixo do logo (ajuste solicitado). 
+4. “Produtos” 
+Página mais detalhada da estrutura. 
+Estrutura: 
+Título: “Nossos Produtos e Soluções”. 
+Mini-abas (dropdown ao posicionar o mouse): 
+Receba à vista pagamentos recorrentes 
+Métodos de recebimento 
+Gestão de cobrança 
+Checkout inteligente 
+Integrações via API e IA (CodeChat) 
+Sistema Indique e Ganhe 
+A navegação interna da página de “Produtos” funciona de duas formas: 
+Se já estiver dentro da página e clicar em um dos itens do menu, o site rola automaticamente até o bloco correspondente. 
+Se estiver em outra página e passar o mouse em “Produtos” → abrirá o dropdown. Clicando em um item, a página carrega direto no ponto certo. 
+CTA da página: 
+“Cadastre-se gratuitamente” → leva para a tela de criação de conta. 
+5. “Taxas e Prazos” 
+Página mais comercial da Plenna, feita para gerar conversão. 
+Objetivo: passar a impressão de que as taxas são as melhores do mercado. 
+Estrutura:
+Blocos com comparativos (“Na Plenna você recebe em D+7, D+14, D+21 ou D+28 com total liberdade para escolher”). 
+Frases de impacto (“Escolha como quer receber e aumente seu lucro.”). Visual limpo, poucos textos longos. 
+CTA: 
+“Comece agora” → leva pra “Criar conta”. 
+6. “Quem Somos” 
+Página institucional. 
+Estrutura: 
+História da Plenna (“A Plenna nasceu do sonho de dois infoprodutores...”). Biografias dos fundadores: 
+João Gabriel Mansour – CEO e Fundador 
+João Pedro Duarte – CTO e Fundador 
+Imagens dos fundadores com breve descrição. 
+CTA: 
+“Faça parte da Plenna” → leva para “Criar conta”. 
+7. “Suporte” 
+Página de ajuda com design independente (única sem cabeçalho principal). Estrutura: 
+Campo de busca (“Como podemos ajudar?”). 
+Categorias principais: 
+“Comprei ou quero comprar um produto” 
+“Vendo ou quero vender um produto” 
+“Vendo ou quero vender como afiliado” 
+FAQ completo (base de conhecimento). 
+Canais de atendimento: 
+WhatsApp comercial (24h)
+E-mail: suporte@plenna.com 
+Horários de atendimento 
+CTA: 
+“Falar com o Suporte” → abre link direto pro WhatsApp da Plenna. Logo no topo sempre retorna à Home. 
+8. Elementos fixos e CTAs gerais 
+Botão WhatsApp: sempre presente no canto inferior direito. CTAs principais (em todas as páginas): 
+Página CTA Ação 
+Home Saiba mais / Criar Conta Por que Plenna / Cadastro Por que PlennaQuero fazer parte da Plenna Cadastro Produtos Cadastre-se gratuitamente Cadastro Taxas e Prazos Comece agora Cadastro 
+Quem Somos Faça parte da Plenna Cadastro 
+Suporte Falar com o suporte WhatsApp Plenna 
+9. Idiomas e SEO 
+Site multilíngue (pelo menos PT / EN / ES). 
+Tradução automática por região via IP. 
+SEO configurado para todos os títulos H1 / H2. 
+Robots.txt, Sitemap.xml e metatags por subpágina. 
+10. Design e experiência 
+Estilo: Dark elegante + tons em gradiente azul e roxo (branding Plenna). Cabeçalho fixo translúcido com blur. 
+Rodapé simples com: 
+Política de Privacidade 
+Termos de Uso
+Redes sociais 
+Cada seção da página principal termina com CTA duplo (“Saiba mais” e “Criar Conta”). 
+A animação do scroll e os direcionamentos (como rolar automaticamente até a parte correspondente) serão feitos com âncoras dinâmicas (checkout, api, gestao etc.).
+*Painel - Login/Criação de conta
+Regras gerais de painel (valem pra qualquer login / ativação / criação) Para que serve a tela Entrar e de onde o usuário chega 
+Layout da tela Entrar 
+Fluxo principal de login (incluindo a regra dos 15 dias) 
+Fluxos de erro e estados especiais 
+Conexões com Convite, Pós-compra, Criar conta e Ativação 
+Nota rápida sobre “Aceitar convite” x “Ativar cadastro” (pra não gerar dúvida quando alguém ler o doc fora de contexto) 
+1 - Regras gerais de painel (valem pra tudo) 
+Sempre que o usuário faz login, cria conta ou conclui ativação, ele é levado para a tela de escolha de painel: 
+“Acessar minhas compras” → abre o Painel do Aluno, começando em Minhas Compras. “Acessar como parceiro” → abre o Painel do Produtor, começando em Início. Depois de escolher um painel pela primeira vez: 
+Enquanto o usuário estiver dentro da Plenna, o sistema mantém o painel atual: Se ele está no Painel do Produtor e aperta F5, continua no Produtor. 
+Se ele está no Painel do Aluno e aperta F5, continua no Aluno. 
+Se ele está no Aluno e recebe um link de convite ou de compra, ao entrar, cai no Painel do Aluno (último painel usado). 
+A tela de escolha de painel só aparece logo após: 
+login, 
+criação de conta ou 
+conclusão de ativação. 
+Pra ver a tela de escolha de painel de novo: 
+o usuário precisa sair da plataforma (Sair no avatar) e Entrar novamente, 
+ou trocar de painel pelo próprio menu/avatar, conforme regras que você já definiu. 2 - Tela “Entrar” – propósito e pontos de entrada 
+2.1 Objetivo 
+A tela Entrar é a entrada padrão para:
+Alunos que já têm conta e querem acessar Minhas Compras. 
+Produtores que já têm conta e querem acessar o Painel do Produtor. 
+Qualquer pessoa que tenha recebido convites ou feito compras e cujo e-mail já está vinculado a uma conta Plenna. 
+2.2 De onde o usuário chega 
+Exemplos de pontos de entrada: 
+Botão “Entrar” na Landing Page. 
+Links de e-mails: 
+e-mail de acesso pós-compra (quando o e-mail já tem conta) 
+e-mail de convite (quando detecta que o e-mail já tem conta) 
+e-mail de “Concluir ativação” (se você preferir mandar para Entrar e não direto pra ativação). Botão “Ir para Minhas Compras” em cenários onde a Plenna detecta: 
+e-mail da compra já tem conta, porém não há sessão ativa. 
+Observação 
+Se o usuário já estiver logado em qualquer painel e acessar a rota de Entrar, ele não vê a tela – é redirecionado direto para a tela de escolha de painel (como se tivesse acabado de entrar). 
+3 - Layout da tela Entrar 
+3.1 Cabeçalho 
+Logo da Plenna centralizado ou à esquerda. 
+Não há avatar nesta tela – mesmo que exista sessão ativa, o usuário não fica aqui, é redirecionado. 3.2 Bloco principal 
+Título: 
+“Entre na sua conta” 
+Subtítulo: 
+“Acesse sua conta para ver seus cursos e ganhos.” 
+Campos: 
+E-mail ou telefone 
+Campo único. 
+Placeholder pode sugerir os dois formatos:
+seuemail@dominio.com 
+(11) 99999-9999 
+Senha 
+Campo de senha com ícone para mostrar/ocultar. 
+Links abaixo dos campos: 
+“Esqueci minha senha” 
+Leva para a tela de recuperação (ver seção 4). 
+“Criar conta” 
+Leva para a tela de cadastro. 
+Botão principal: 
+“Entrar” 
+4 - Fluxo principal de login (incluindo regra dos 15 dias) 
+Quando o usuário preenche E-mail ou telefone e Senha e clica em “Entrar”, temos três camadas: Checar se existe conta com aquele e-mail/telefone. 
+Validar a senha. 
+Ver se precisa de validação extra por código (regra dos 15 dias) antes de seguir para a escolha de painel. 
+4.1 Etapa 1 – E-mail/telefone existe? 
+Se não existe conta com aquele e-mail/telefone: 
+Mostrar mensagem abaixo do campo de identificação: 
+“Não encontramos nenhuma conta com esses dados. 
+Verifique se digitou corretamente ou crie uma conta nova.” 
+Se existe conta: 
+Segue para validar a senha. 
+4.2 Etapa 2 – Senha correta? 
+Se o e-mail/telefone existe e a senha está incorreta: 
+Mostrar mensagem abaixo do campo de senha: 
+“Senha incorreta. Tente novamente.” 
+Se a senha estiver correta:
+Segue para a regra de segurança (15 dias). 
+4.3 Etapa 3 – Regra dos 15 dias (validação por código) 
+Para reforçar segurança: 
+Se a conta não foi utilizada há mais de 15 dias (especialmente para perfis de produtor, mas pode ser aplicado a todos se vocês quiserem), após confirmar e-mail/telefone e senha corretos: 
+Em vez de ir direto para a escolha de painel, o usuário vê uma tela de validação por código com 3 opções de canal: 
+Tela “Confirme sua identidade”: 
+Título: “Confirme sua identidade” 
+Texto: “Escolha como deseja receber o código de confirmação.” 
+Botões: 
+“Receber código por e-mail [jo@gmail.com]” 
+“Receber código por WhatsApp” 
+“Receber código por SMS” 
+Ao clicar em uma das opções, abaixo aparece o bloco de campo de código: 
+Texto: “Enviamos um código para [canal escolhido]. Digite abaixo.” 
+Campo com 6 casas para o código. 
+Linha de ajuda: “Aguarde 00:30 para reenviar o código.” 
+Botão “Reenviar código” habilita após o tempo. 
+Se digitar errado: 
+“Código incorreto. Tente novamente.” 
+Se digitar certo: 
+O sistema marca a conta como validada novamente. 
+Segue para a tela de escolha de painel. 
+Navegação nessa tela: 
+O usuário pode clicar na seta de voltar (nativa do navegador ou da interface) para trocar de canal (volta para a tela com as 3 opções). 
+A validação é sempre feita antes de mostrar os paineis. 
+Se a conta teve uso recente (menos de 15 dias):
+Após a senha ser válida, não aparece a etapa de código. 
+O usuário vai direto para a tela de escolha de painel (Aluno/Produtor). 
+5 - Fluxos de erro e estados especiais 
+5.1 Conta inexistente 
+E-mail/telefone não encontrado: mensagem embaixo do campo de identificação (conforme 4.1). O usuário ainda pode: 
+revisar o que digitou, ou 
+clicar em “Criar conta”. 
+5.2 Cadastro pendente de ativação (por convite ou compra) 
+Cenário: 
+E-mail/telefone existe, mas essa conta foi criada por convite ou compra, e a pessoa não chegou a concluir a ativação (nunca criou senha). 
+Comportamento ao clicar em “Entrar”: 
+Em vez de ir para senha, a tela mostra um mini overlay no meio da tela: 
+Caixa modal: 
+Texto: 
+“Seu cadastro já foi iniciado com este e-mail, mas você ainda não concluiu a ativação.” Botão: 
+“Concluir ativação da minha conta” 
+Ícone X no canto superior direito. 
+Ações do usuário: 
+Clicando no botão: 
+é levado diretamente para a Tela de Ativação de cadastro, onde cria a senha e finaliza. Clicando no X ou fora da caixa: 
+o overlay some, a tela de Entrar continua visível, e ele pode: 
+trocar o e-mail, 
+ir para Criar conta, 
+ou simplesmente sair. 
+5.3 Conta ativa, senha incorreta
+E-mail/telefone existe, há senha, mas a senha informada está errada: 
+Mostrar mensagem: 
+“Senha incorreta. Tente novamente.” 
+Não tentamos dar dica sobre cadastro pendente nesse caso, porque o e-mail/telefone já foi verificado como conta ativa. 
+6 - Conexões da tela Entrar com outros fluxos 
+6.1 Entrar ↔ Esqueci minha senha 
+O link “Esqueci minha senha” abre o fluxo em três etapas: 
+Escolher canal (e-mail, WhatsApp, SMS). 
+Inserir código de 6 dígitos (com contador e opção de reenvio). 
+Definir nova senha. 
+Depois de salvar a nova senha, o usuário volta para Entrar (com o campo e-mail/telefone pré-preenchido) e faz login normalmente, passando pela tela de escolha de painel. 
+6.2 Entrar ↔ Convites (quando o usuário ignora o e-mail) 
+Do ponto de vista de quem lê o doc sem contexto, é importante explicar: Aceitar convite é clicar no botão de “Aceitar convite” na página da Plenna, depois do e-mail. O link no e-mail só direciona – ele não confirma nada sozinho. 
+Se a pessoa nunca chegou a clicar no botão da página (ou nunca passou pela validação de telefone/código quando obrigatório), o convite não é considerado aceito. 
+Ativar cadastro é criar ou concluir a conta Plenna (criar senha na tela de Ativação). Então: 
+Se o usuário nunca aceitou o convite de fato (não passou pelo botão da página), é como se nada tivesse acontecido: 
+Se ele tentar Entrar com aquele e-mail: 
+Se não houver cadastro, mostrará “Conta não encontrada”. 
+Ele poderá Criar conta normalmente. 
+Se o usuário aceitou o convite corretamente, mas saiu antes de criar a senha: Ele cai no caso de cadastro pendente (mini overlay “Concluir ativação da minha conta”). Clicando no botão, vai pra Tela de Ativação, cria a senha, entra e vê a turma do convite ativa. 6.3 Entrar ↔ Pós-compra
+Depois da compra, nas variações em que o botão “Ir para Minhas Compras” leva para Entrar (e não para ativação): 
+A tela Entrar é usada como um passo necessário quando: 
+o e-mail da compra já tem conta Plenna, mas não há sessão ativa. 
+Neste caso, o campo de e-mail/telefone na tela Entrar já vem preenchido com o e-mail da compra, e o texto de apoio (ou do e-mail) deixa claro: 
+“Faça login com este e-mail para acessar o curso que você acabou de comprar.” 
+Depois do login bem-sucedido e da possível validação por código (15 dias), ele cai na tela de escolha de painel e, em “Acessar minhas compras”, vê o curso comprado ativo. 
+6.4 Entrar ↔ Criar conta 
+Se o usuário tentar Entrar com um e-mail que nunca passou por convite nem compra e não existe como conta: 
+vê a mensagem de “conta não encontrada” 
+e pode clicar em Criar conta, iniciando o fluxo de cadastro completo. 
+Se ele tentar Criar conta com um e-mail que já tem condição de convite/compras pendente: 
+tela Criar conta aciona o mesmo mini overlay de Concluir ativação – preservando a unicidade de cadastro.
+*Painel/Fluxo - Criar conta
+Painel/Fluxo “Criar conta” – Plenna 
+1. Objetivo e quando essa tela é usada 
+1.1 O que a tela faz 
+A tela “Criar conta” serve para: 
+Qualquer pessoa que ainda não tem conta Plenna e quer entrar no ecossistema: para comprar um curso pela primeira vez 
+para acessar um curso via fluxo direto (sem link de convite) 
+para começar como produtor ou parceiro 
+Ela é o fluxo “normal” de onboarding, diferente de: 
+Convite de turma – criado a partir do e-mail de convite, sem senha na página de convite Pós-compra – onde a conta nasce a partir de uma compra 
+Esqueci minha senha – usado para contas que já existem e já foram ativadas 1.2 De onde o usuário chega 
+Principais pontos de entrada: 
+Link “Criar conta” na tela Entrar 
+Botão “Criar conta” ou “Começar agora” na Landing Page 
+Botão similar em alguma página institucional da Plenna 
+Observação 
+Se o usuário já estiver logado, ao tentar acessar Criar conta ele não vê essa tela: é redirecionado direto para a tela de escolha de painel (Acessar minhas compras / Acessar como parceiro). 
+A tela Criar conta nunca mostra avatar nem menu lateral. 
+2. Regras gerais que valem aqui 
+Cada e-mail só pode pertencer a uma conta na Plenna. 
+Cada telefone também só pode pertencer a uma conta na Plenna. 
+A única exceção onde o mesmo telefone pode aparecer em outro lugar é no checkout, onde telefone é dado de compra, não de cadastro de conta. 
+Em Criar conta, telefone repetido em outra conta bloqueia a criação. 
+Depois de Criar conta completar: 
+Formulário de dados (nome, e-mail, telefone, senha) 
+Tela de validação de códigos: 
+primeiro validar o e-mail 
+depois validar o telefone (WhatsApp/SMS) 
+Só depois disso a conta é considerada ativa 
+O usuário é logado e vai para a tela de escolha de painel: 
+“Acessar minhas compras” (Painel do Aluno) 
+“Acessar como parceiro” (Painel do Produtor) 
+3. Layout da tela “Criar conta” 
+3.1 Cabeçalho 
+Logo da Plenna no topo (central ou à esquerda). 
+Sem avatar, sem menu lateral. 
+3.2 Bloco central (formulário)
+Título: 
+“Crie sua conta na Plenna” 
+Subtítulo: 
+“Preencha seus dados para começar a usar a Plenna.” 
+Campos: 
+Nome completo 
+E-mail 
+Telefone (com DDD) 
+Senha 
+Confirmar senha 
+Aceite de termos 
+Links abaixo do formulário: 
+“Já tenho conta – Entrar” → volta para a tela Entrar. 
+Botão principal: 
+“Criar conta” 
+4. Campos, validações e mensagens 
+4.1 Nome completo 
+Obrigatório. 
+Erro se vazio: 
+“Informe seu nome completo.” 
+4.2 E-mail 
+Obrigatório. 
+Validação de formato (precisa ter @ e domínio válido). 
+Validações possíveis: 
+Formato inválido 
+Mensagem abaixo do campo: 
+“Digite um e-mail válido.” 
+E-mail já cadastrado em conta ativa 
+Ao enviar o formulário, se esse e-mail já pertence a uma conta ativa: 
+“Já existe uma conta com este e-mail. Faça login para continuar.” 
+Sugestão de link: 
+“Entrar na minha conta” → vai para a tela Entrar (e pode trazer o e-mail preenchido). E-mail vinculado a cadastro pendente de ativação 
+Exemplo: usuário aceitou convite ou fez compra, iniciou cadastro, mas não concluiu ativação (não passou pela tela de ativação). 
+Ao enviar, em vez de criar nova conta, a tela mostra um mini overlay: 
+Caixa (mini menu no centro da tela): 
+Texto: 
+“Você já iniciou seu cadastro com este e-mail, mas ainda não concluiu a ativação.” Botão: 
+“Concluir ativação da minha conta” 
+Ícone X no canto direito da caixa. 
+Comportamento:
+Clicar no botão → leva para a Tela de Ativação de cadastro. 
+Clicar no X ou fora da caixa → fecha o mini menu, volta para o formulário de Criar conta (caso ele queira trocar de e-mail, por exemplo). 
+Regra forte 
+Criar conta nunca cria uma nova conta em cima de um e-mail já existente (ativo ou pendente). Ou manda para Entrar, ou manda para Ativação. 
+4.3 Telefone (com DDD) 
+Obrigatório. 
+Formato: país (Brasil, por padrão) + DDD + número. 
+Validações: 
+Formato inválido 
+Mensagem: 
+“Digite um telefone válido.” 
+Telefone já cadastrado em outra conta 
+Ao enviar o formulário, se o telefone já estiver vinculado a qualquer outra conta na Plenna: “Este telefone já está vinculado a outra conta na Plenna. 
+Use outro número para criar esta conta.” 
+Não é permitido reutilizar o mesmo telefone em duas contas. 
+Diferença para o checkout 
+No checkout, telefone repetido pode aparecer em compras diferentes (é dado de compra). Em Criar conta, não: um telefone só pode ser usado em um cadastro de conta. 4.4 Senha e Confirmar senha 
+Senha: 
+Requisitos (ajuste para o que vocês usarem oficialmente): 
+mínimo 8 caracteres 
+pelo menos 1 letra minúscula 
+pelo menos 1 letra maiúscula 
+pelo menos 1 número 
+Mensagens: 
+Se a senha não atender: 
+“Sua senha deve ter pelo menos 8 caracteres, incluindo letras maiúsculas, minúsculas e números.” Confirmar senha: 
+Precisa ser igual ao campo de senha. 
+Se não conferir: 
+“As senhas digitadas não conferem.” 
+4.5 Aceite de termos 
+Checkbox obrigatório: 
+“Li e aceito os Termos de Uso e a Política de Privacidade.” 
+Se tentar enviar sem marcar: 
+“Você precisa aceitar os termos para criar sua conta.” 
+5. Ao clicar em “Criar conta” – fluxo completo 
+5.1 Passo 1 – Validar o formulário 
+Validar nome, e-mail, telefone, senha, confirmar, termos.
+Verificar: 
+se e-mail é novo e se telefone não está em outra conta. 
+se o e-mail não é de cadastro pendente. 
+Se algum erro: 
+mostrar mensagem específica no campo correspondente 
+não ir adiante. 
+Se tudo ok: 
+A Plenna cria um cadastro em andamento (a conta existe em nível de dados, mas ainda não foi verificada pelos códigos). 
+Em seguida, a tela muda para a página de validação de códigos. 
+5.2 Passo 2 – Validação de e-mail (código 6 dígitos) 
+Tela de validação de código – E-MAIL 
+Cabeçalho igual (logo Plenna, sem avatar). 
+Título: 
+“Confirme seu e-mail” 
+Texto: 
+“Enviamos um código de 6 dígitos para o e-mail [email informado]. 
+Digite o código abaixo para confirmar.” 
+Campo: 
+6 casas para código 
+Texto auxiliar: 
+“Aguarde 00:30 para reenviar um novo código.” 
+Botão: 
+“Reenviar código” (habilitado após acabar o contador) 
+Comportamento: 
+Se o código estiver incorreto: 
+mensagem: 
+“Código incorreto. Tente novamente.” 
+Se o código estiver expirado: 
+mensagem: 
+“Este código expirou. Envie um novo código.” 
+Setas de navegação: 
+Setinha de voltar (ou back do navegador): 
+leva de volta à tela de Criar conta, com os campos já preenchidos, para ele conferir ou ajustar alguma coisa se quiser. 
+Limites: 
+Ex.: até 5 tentativas de código dentro de 12h. 
+Se estourar o limite repetidamente: 
+“Por segurança, o acesso com este e-mail foi temporariamente bloqueado. Entre em contato com o suporte para continuar.” 
+Se o código de e-mail for validado com sucesso: 
+Marca o e-mail como verificado para aquele cadastro. 
+A tela segue para a validação do telefone.
+5.3 Passo 3 – Validação do telefone (WhatsApp/SMS) 
+Tela de validação de código – TELEFONE 
+Título: 
+“Confirme seu telefone” 
+Texto: 
+“Enviamos um código de 6 dígitos para o número (XX) XXXXX-XXXX via WhatsApp ou SMS. Digite o código abaixo para confirmar seu telefone.” 
+Campo: 
+Código de 6 dígitos. 
+Texto auxiliar: 
+“Aguarde 00:30 para reenviar um novo código.” 
+Botão: 
+“Reenviar código” (habilitado após o tempo) 
+Comportamento: 
+Caso use o mesmo componente visual que você já usa no convite, a experiência é: Se o código estiver incorreto: 
+“Código incorreto. Tente novamente.” 
+Se expirou: 
+“Este código expirou. Envie um novo código.” 
+Navegação: 
+Setinha de voltar: 
+volta para a tela de validar e-mail, com o e-mail já marcado como validado (borda e mensagem de sucesso), caso a pessoa queira rever. 
+Limites: 
+Mesmo padrão do e-mail: limite de tentativas, bloqueio se necessário e direcionamento para suporte. 
+Quando o código de telefone for validado com sucesso: 
+Marca o telefone como verificado. 
+Marca o cadastro como conta ativa. 
+Faz login automático do usuário. 
+5.4 Passo 4 – Escolha de painel após criar conta 
+Assim que a conta é considerada ativa (códigos válidos): 
+O usuário está logado. 
+Ele é direcionado para a tela de escolha de painel: 
+Título: 
+“Como você quer acessar a Plenna?” 
+Botões: 
+“Acessar minhas compras” 
+Abre o Painel do Aluno diretamente na tela Minhas Compras. 
+“Acessar como parceiro” 
+Abre o Painel do Produtor na tela Início. 
+A partir daí: 
+Se ele entrar no Aluno, F5 mantém Aluno.
+Se entrar no Produtor, F5 mantém Produtor. 
+A tela de escolha só volta a aparecer se ele sair da Plenna e entrar de novo, ou trocar via menu/avatar seguindo as regras gerais. 
+6. Conexões com Entrar, Convites, Ativação e Pós-compra 
+6.1 Criar conta ↔ Entrar 
+A tela Criar conta sempre oferece o link “Já tenho conta – Entrar”. 
+Tela Entrar sempre oferece “Criar conta” se o e-mail/telefone não for encontrado como conta existente. 
+6.2 Criar conta ↔ Convites 
+Se o usuário recebeu um convite, clicou em aceitar, mas não concluiu o fluxo de ativação: Ao tentar Criar conta com o mesmo e-mail do convite, a tela: 
+não cria nova conta 
+mostra o mini overlay: 
+“Você já iniciou seu cadastro com este e-mail, mas ainda não concluiu a ativação.” Com o botão “Concluir ativação da minha conta”. 
+Isso leva para a Tela de Ativação de cadastro, que é o lugar certo para ele definir senha e terminar o processo de convite. 
+6.3 Criar conta ↔ Ativação de cadastro 
+Criação de conta direta (esta tela) cuida de tudo: 
+dados pessoais, senha, validação de e-mail e telefone. 
+A Tela de Ativação de cadastro é usada somente para: 
+cadastros criados a partir de convite (sem senha na página de convite) 
+cadastros criados a partir de pós-compra (quando o usuário não veio por Criar conta) Quando Criar conta detecta que o e-mail já tem cadastro pendente (por convite/pós-compra): ela não repete o fluxo – apenas aponta para a Ativação via mini overlay. 
+6.4 Criar conta ↔ Pós-compra 
+Se o cadastro começou por pós-compra (o usuário comprou, mas não tinha conta e não veio por Criar conta), a ativação é feita pelo fluxo de pós-compra (link de e-mail que leva à Ativação). Se, nessa situação, ele insistir em usar Criar conta com o mesmo e-mail: 
+entra no caso de cadastro pendente e é redirecionado para Ativação 
+impedindo duplicidade de e-mail. 
+7. Resumão – Criar conta na Plenna 
+Tela de Criar conta: 
+aparece para quem não tem sessão ativa e clica em “Criar conta” 
+nunca mostra avatar 
+campos: Nome completo, E-mail, Telefone, Senha, Confirmar senha, Aceite de termos Regras fortes: 
+E-mail é único. 
+Telefone é único (não pode ser usado em duas contas). 
+Depois de enviar o formulário, o usuário precisa confirmar o e-mail e o telefone, cada um com um código de 6 dígitos, em etapas separadas, com contador de 30 segundos para reenvio e mensagens claras em caso de erro ou expiração. 
+Se e-mail já for de conta ativa, manda para Entrar.
+Se e-mail estiver em cadastro pendente, mostra mini overlay “Concluir ativação da minha conta” e leva para Ativação. 
+Se telefone já pertence a outra conta, bloqueia criação com mensagem dizendo para usar outro número. 
+Após validar códigos: 
+conta se torna ativa 
+usuário é logado 
+vê a tela de Escolha de painel 
+escolhe entre Painel do Aluno (Minhas Compras) ou Painel do Produtor (Início) painel escolhido é mantido em atualizações (F5) e navegação até ele sair ou trocar via menu/avatar. Com isso, o fluxo de Criar conta fica completo e coerente com tudo que já definimos em Entrar, Esqueci minha senha, Convites, Ativação e Pós-compra – pronto para entrar como padrão da Plenna.
+*Painel/Fluxo- Acesso Aluno/Produtor
+Painel/Fluxo “Como você quer acessar a Plenna?” 
+(Escolha entre Painel do Aluno e Painel do Produtor) 
+1. Função da tela 
+A tela “Como você quer acessar a Plenna?” é exibida apenas uma vez na entrada, logo depois que o usuário está autenticado, para ele escolher com qual papel quer entrar naquele momento: 
+Aluno – para ver cursos, compras, convites, assinaturas, etc. 
+Parceiro/Produtor – para gerenciar produtos, turmas, membros, vendas, relatórios, financeiro, integrações e tudo mais do painel produtor. 
+Ela não é login, não é cadastro, não é ativação – é a porta de entrada para um dos dois paineis. 2. Quando a tela aparece 
+Ela aparece somente quando o usuário: 
+Ainda não estava logado, e 
+Acabou de: 
+2.1 Entrar (login) 
+Preencheu e-mail/telefone + senha na tela Entrar 
+Se aplicável, passou pela validação extra por código (regra de 15 dias) 
+Autenticação OK → entra na tela “Como você quer acessar a Plenna?”. 
+2.2 Criar conta 
+Preencheu o formulário Criar conta 
+Validou código de e-mail e telefone 
+Conta criada + sessão aberta → tela “Como você quer acessar?”. 
+2.3 Ativar cadastro 
+Veio de fluxo de convite ou pós-compra 
+Usou a tela de Ativação de cadastro para definir a primeira senha 
+Conta pendente virou ativa → tela “Como você quer acessar?”. 
+Fluxo padrão:
+Entrar / Criar conta / Ativar cadastro 
+→ “Como você quer acessar a Plenna?” 
+→ Painel do Aluno ou Painel do Produtor. 
+3. Quando essa tela NÃO aparece 
+Depois que o usuário escolheu o painel e entrou na Plenna: 
+Essa tela não volta a ser mostrada em navegação interna normal. 
+Ela não aparece quando: 
+O usuário já está logado e: 
+clica nas abas e seções do menu lateral (Início, Vendas, Produtos, etc. no Produtor; ou itens do painel do Aluno), 
+clica na logo Plenna enquanto está em um painel: 
+no Painel do Aluno → a logo volta para Minhas compras (home do aluno); 
+no Painel do Produtor → a logo volta para Início do Produtor. 
+O usuário está logado e clica em um link externo (por exemplo, de e-mail) que aponta para uma área específica: 
+link direto para Minhas Compras 
+link direto para Relatórios do Produtor 
+link direto para uma tela de Financeiro, etc. 
+Se a sessão e a conta estivem corretas: 
+Ele vai direto para aquela área, 
+Mesmo que antes estivesse em outro painel, 
+Sem passar novamente pela tela “Como você quer acessar?”. 
+Para ver essa tela de novo: 
+Ele precisa Sair (via menu do avatar, opção Sair) 
+E Entrar/Ativar/Criar conta novamente. 
+Troca entre Aluno ↔ Produtor dentro da Plenna é feita pelo menu do avatar (nos termos exatos do arquivo), não por essa tela. 
+4. Layout da tela
+4.1 Cabeçalho 
+Apenas a logo da Plenna no topo. 
+Sem avatar, sem menus. 
+4.2 Bloco central 
+Título: 
+“Como você quer acessar a Plenna?” 
+Texto de apoio (opcional): 
+“Você pode acessar como aluno para ver seus cursos e compras, ou como parceiro para gerenciar seus produtos, turmas e vendas.” 
+Abaixo, dois cards/botões: 
+Card 1 – “Acessar minhas compras” 
+Título do card: 
+“Acessar minhas compras” 
+Descrição: 
+“Entrar como aluno para ver seus cursos, convites e histórico de compras.” Ícone sugerido: algo ligado a curso/estudo. 
+Ao clicar: 
+A Plenna define o painel atual como Painel do Aluno. 
+Leva o usuário para o Painel do Aluno na tela inicial Minhas Compras (home do aluno). Dentro do Painel do Aluno: 
+A logo da Plenna volta sempre para Minhas Compras. 
+O menu/avatar do aluno tem as opções que estão no arquivo de estrutura (ex.: Minhas compras, configurações de aluno, suporte, sair, atalho para painel do produtor, etc., conforme definido). 
+modelo de estrutura de menu lat… 
+Se, estando logado, ele clicar em um link que aponta para Minhas Compras (vindo de e-mail ou botão interno), vai direto pra essa tela – sem reabrir a escolha de painel. 
+Card 2 – “Acessar como parceiro”
+Título do card: 
+“Acessar como parceiro” 
+Descrição: 
+“Entrar como produtor para gerenciar cursos, turmas, membros, ofertas, vendas e relatórios.” Ícone sugerido: gráfico/dashboard. 
+Ao clicar: 
+A Plenna define o painel atual como Painel do Produtor. 
+Verifica quantos “cenários de produtor” existem para esse e-mail: 
+Apenas conta principal de produtor: 
+vai direto para o Painel do Produtor > Início dessa conta. 
+Conta principal + mais algum contexto de produtor (por exemplo, contas em que ele é colaborador, ou painéis de colaboradores): 
+abre a tela “Boas-vindas / Escolha de conta (Produtor)”: 
+mostra Conta principal 
+mostra contas em que ele é colaborador 
+mostra contas de colaboradores (para entrar na visão de colaborador) 
+Depois de escolher a conta na tela de Boas-vindas: 
+entra no Painel do Produtor > Início da conta escolhida. 
+Dentro do Painel do Produtor: 
+A logo Plenna volta para Início da conta em que ele está. 
+O menu lateral do Produtor é aquele descrito no arquivo (Início, Vendas, Produtos, Relatórios, Afiliação, Quem Indica, Integrações, Financeiro, Menu). 
+modelo de estrutura de menu lat… 
+O menu/avatar do produtor exibe as ações de conta definidas no arquivo (ex.: Minhas compras, configurações, suporte, trocar de conta, sair), inclusive a opção de ir para o Painel do Aluno. 
+Se ele estiver logado como Produtor e clicar em um link que aponta para Minhas compras:
+A Plenna o leva direto para o Painel do Aluno > Minhas Compras. 
+Não reabre a tela “Como você quer acessar?”. 
+Se ele estiver logado como Aluno e clicar em um link de alguma área do Produtor: 
+Se tiver permissão, a Plenna o leva para a área do Produtor correspondente (podendo passar pela tela Boas-vindas de conta, se houver múltiplas contas), 
+sem mostrar a tela “Como você quer acessar?” novamente. 
+5. Comportamento do “painel atual” depois da escolha 
+Ao escolher “Acessar minhas compras”: 
+painel atual = Aluno. 
+Ao escolher “Acessar como parceiro”: 
+painel atual = Produtor (na conta escolhida em Boas-vindas, quando houver). Enquanto a sessão estiver ativa: 
+Navegação interna e links específicos usam diretamente esse contexto: 
+Menu lateral leva pra telas daquele painel. 
+Logo leva pra tela inicial daquele painel. 
+Links externos podem “forçar” um painel (como Minhas Compras ou Relatórios), mas não passam de novo pela tela de escolha. 
+Para voltar a ver a tela “Como você quer acessar a Plenna?”: 
+Ele precisa sair pelo menu/avatar (Sair) 
+Depois fazer login de novo (ou ativação/criação) – aí sim a tela aparece novamente. 6. Resumo final 
+A tela “Como você quer acessar a Plenna?”: 
+É exibida apenas uma vez na entrada, depois de Entrar/Criar/Ativar, quando não havia sessão ativa. Serve para escolher entre: 
+Painel do Aluno (Minhas Compras) 
+Painel do Produtor (Início).
+Depois da escolha: 
+A Plenna mantém esse contexto (Aluno ou Produtor) durante toda a sessão. 
+Trocas pontuais de painel são feitas pelo menu/avatar (conforme estrutura do arquivo), não por essa tela. 
+Links externos que apontam pra áreas específicas mandam direto pra essas telas se a sessão permitir, sem reexibir a escolha.
+*Painel/Fluxo - Esqueci minha senha
+Fluxo “Esqueci minha senha” – Plenna 
+1. Objetivo e contexto 
+1.1 O que essa tela resolve 
+A tela “Esqueci minha senha” serve para: 
+Usuários que já têm conta ativa na Plenna, mas esqueceram a senha. 
+Situações em que o usuário recebeu um e-mail de alerta de segurança (login estranho, tentativa suspeita, etc.) com link para redefinir a senha. 
+Casos em que o usuário tentou “Entrar” várias vezes com senha errada e decidiu recuperar acesso. Ela NÃO serve para: 
+criar conta nova (isso é “Criar conta”) 
+concluir cadastro iniciado via convite ou compra (isso é “Ativação de cadastro”) 
+Se for um e-mail/telefone de cadastro pendente (convite ou compra não ativados), o fluxo de Esqueci redireciona para Ativação, em vez de mandar código de reset. 
+1.2 De onde o usuário chega 
+Caminhos principais: 
+Tela Entrar 
+Link “Esqueci minha senha” logo abaixo dos campos. 
+Cenário típico: a pessoa tenta logar, não lembra a senha, clica no link. 
+E-mails da Plenna 
+E-mails automáticos podem incluir um link direto do tipo “Esqueci minha senha”: notificações de segurança 
+avisos de tentativa de login suspeita 
+Ao clicar, o usuário vai direto para o fluxo de Esqueci. 
+Links externos do produtor (opcional) 
+O produtor pode incluir, por exemplo, na página do curso ou em alguma área de ajuda, um link “Esqueci minha senha na Plenna” apontando para essa tela. 
+Importante: 
+A tela Esqueci é independente de painel. 
+Ela não mostra avatar nem menu lateral.
+Depois que o usuário termina o processo (troca a senha e faz login), ele entra no fluxo Entrar → Escolha de painel (Aluno ou Produtor), e aí a regra de manter o painel atual passa a valer normalmente. 
+2. Layout geral e estrutura do fluxo 
+O fluxo “Esqueci minha senha” tem três etapas na mesma tela: 
+Escolher como quer receber o código (e-mail, WhatsApp, SMS). 
+Inserir o código de 6 dígitos. 
+Definir a nova senha. 
+2.1 Cabeçalho da tela 
+Em todas as etapas: 
+Logo Plenna no topo. 
+Sem avatar, sem menu de usuário. 
+Fundo e estilo coerentes com “Entrar” e “Criar conta”. 
+3. Etapa 1 – Escolher o canal de recuperação 
+3.1 Layout 
+Título: 
+“Esqueci minha senha” 
+Subtítulo: 
+“Escolha como quer receber o código de recuperação.” 
+Abaixo, três botões grandes (um embaixo do outro): 
+Continuar com e-mail 
+Continuar com WhatsApp 
+Continuar com SMS 
+Ao clicar em qualquer um deles, aparece o campo correspondente logo abaixo. 3.2 Fluxo “Continuar com e-mail” 
+Ao clicar em “Continuar com e-mail”, aparece um campo: 
+Label: E-mail cadastrado na Plenna 
+Campo de texto (placeholder: seuemail@dominio.com) 
+Abaixo, um botão:
+“Enviar código” 
+Comportamento ao clicar em “Enviar código”: 
+Se o e-mail estiver em formato inválido: 
+mensagem sob o campo: 
+“Digite um e-mail válido.” 
+Se o e-mail estiver válido, mas não existir conta ativa nem cadastro pendente com ele: mensagem: 
+“Não encontramos nenhuma conta com este e-mail. 
+Verifique se digitou corretamente ou crie uma conta nova.” 
+Se existir cadastro pendente de ativação com esse e-mail (por convite ou compra não concluída): Em vez de enviar código, aparece um mini menu/overlay no centro da tela: Caixa (mini overlay): 
+Texto: 
+“Você já começou seu cadastro com este e-mail, mas ainda não concluiu a ativação.” Botão: 
+“Concluir ativação da minha conta” 
+Ícone X no canto superior direito. 
+Comportamento: 
+Clicar no botão → leva direto para a Tela de Ativação de cadastro. 
+Clicar no X ou fora da caixa → fecha o overlay e mantem o usuário na tela de Esqueci (pode tentar com outro e-mail). 
+Se existir conta ativa com esse e-mail: 
+O sistema envia o código para esse e-mail. 
+A tela avança para a Etapa 2 – Inserir código. 
+3.3 Fluxo “Continuar com WhatsApp” ou “Continuar com SMS” 
+Os dois canais funcionam de forma quase idêntica, mudando só o rótulo do botão e o canal. Ao clicar em “Continuar com WhatsApp” ou “Continuar com SMS”, aparece o campo: Label: Telefone com DDD cadastrado 
+Campo com bandeira (Brasil) + DDD + número
+Abaixo, botão: 
+“Enviar código” 
+Comportamento: 
+Se o telefone estiver em formato inválido: 
+mensagem: 
+“Digite um telefone válido.” 
+Se o telefone não estiver vinculado a nenhuma conta: 
+mensagem: 
+“Não encontramos nenhuma conta com esse telefone. 
+Verifique se digitou corretamente ou use o e-mail cadastrado.” 
+Se estiver vinculado a cadastro pendente (não ativado): 
+mini overlay igual ao do e-mail: 
+Texto explicando que o cadastro está pendente 
+Botão “Concluir ativação da minha conta” 
+X para fechar 
+Botão leva para a Tela de Ativação de cadastro. 
+Se estiver vinculado a uma conta ativa: 
+o sistema envia o código via WhatsApp ou SMS (conforme escolha) 
+e a tela avança para a Etapa 2 – Inserir código. 
+Navegação: 
+O usuário pode clicar de novo em qualquer outro botão de canal (e-mail, WhatsApp, SMS) para trocar. 
+Ao trocar, o formulário abaixo se ajusta ao canal escolhido. 
+4. Etapa 2 – Inserir código de 6 dígitos 
+Quando um código é enviado com sucesso (por e-mail, WhatsApp ou SMS), a mesma página entra no modo de verificação: 
+4.1 Layout da verificação 
+Título permanece: “Esqueci minha senha” 
+Abaixo dos botões de canal, aparece a área de código:
+Texto informativo: 
+“Enviamos um código de 6 dígitos para [e-mail/telefone mascarado]. Digite abaixo para continuar.” Campo de código: 
+6 casas (ou um único campo com máscara de 6 dígitos). 
+Linha auxiliar: 
+“Você poderá reenviar um novo código em 00:30.” 
+Botão de ação: 
+“Reenviar código” (desabilitado até acabar o tempo) 
+Link ou ícone para voltar: 
+Permite voltar para a escolha de canal (por exemplo, se o usuário perceber que digitou o telefone errado e quer usar o e-mail em vez disso). 
+4.2 Regras de código 
+Se o código digitado for incorreto: 
+mensagem: 
+“Código incorreto. Tente novamente.” 
+Se o código estiver expirado (internamente): 
+mensagem: 
+“Este código expirou. Envie um novo código.” 
+Limite por segurança: 
+Máximo de 5 tentativas de código em uma janela de 12 horas. 
+Se o usuário exceder esse limite repetidamente (por exemplo, 3 janelas seguidas), a conta pode ser marcada como “temporariamente bloqueada”: 
+Mensagem sugerida: 
+“Por segurança, temporariamente bloqueamos o acesso com este e-mail/telefone. Entre em contato com o suporte para recuperar o acesso.” 
+E um link/botão “Falar com o suporte”. 
+Se o código for válido e dentro do prazo: 
+A tela avança para a Etapa 3 – Nova senha. 
+5. Etapa 3 – Definir nova senha
+5.1 Layout 
+Título: 
+“Defina sua nova senha” 
+Texto auxiliar: 
+“Por segurança, sua senha não deve ser igual a antigas que você lembra.” Campos: 
+Nova senha 
+Regras: 
+mínimo 8 caracteres 
+pelo menos 1 letra minúscula 
+pelo menos 1 letra maiúscula 
+pelo menos 1 número 
+Confirmar nova senha 
+Botão: 
+“Salvar nova senha” 
+5.2 Comportamento 
+Se a senha não cumprir os requisitos: 
+mensagem abaixo do campo: 
+“Sua senha deve ter pelo menos 8 caracteres, com letras maiúsculas, minúsculas e números.” Se as senhas não conferirem: 
+mensagem: 
+“As senhas digitadas não conferem.” 
+Se estiver tudo certo: 
+a nova senha substitui a antiga 
+aparece mensagem de sucesso: 
+“Senha atualizada com sucesso.” 
+e um botão: 
+“Entrar na minha conta”
+Ao clicar em “Entrar na minha conta”: 
+o usuário é levado para a tela Entrar com o campo “E-mail ou telefone” preenchido automaticamente com o dado que acabou de recuperar 
+a partir daí, ele loga com a nova senha 
+cai na tela de escolha de painel (Aluno/Produtor). 
+6. Estados especiais e conexões com outros fluxos 
+6.1 Quando “Esqueci minha senha” encontra cadastro pendente 
+Se o e-mail/telefone usado for de um cadastro que: 
+nasceu via convite aceito, mas não teve senha definida, ou 
+nasceu via pós-compra, mas o aluno não concluiu ativação, 
+o fluxo não deve mandar código de reset. 
+Em vez disso: 
+Na etapa do canal (e-mail, WhatsApp, SMS), ao clicar em “Enviar código”: é exibido o mini overlay: 
+“Você já iniciou seu cadastro com estes dados, mas ainda não concluiu a ativação.” Com o botão: 
+“Concluir ativação da minha conta” 
+Clicar leva para a Tela de Ativação de cadastro 
+Clicar fora ou no X fecha o overlay e deixa o usuário na tela de Esqueci (caso queira usar outro e-mail/telefone, por exemplo). 
+Assim, o fluxo de Esqueci não “briga” com o fluxo de ativação, só aponta o caminho certo. 6.2 Quando “Esqueci” pega conta que já existe e está ok 
+Se o e-mail/telefone pertence a uma conta ativa e tudo está em ordem (sem pendência, sem bloqueio): 
+Fluxo segue normal: 
+envia código 
+valida 
+define nova senha 
+volta para Entrar
+Depois do primeiro login com a senha nova: 
+fluxo de painel é o de sempre: 
+tela de escolha de painel (Aluno/Produtor) 
+Painel do Aluno abre em Minhas Compras 
+Painel do Produtor abre em Início. 
+6.3 Diferença clara para quem lê o documento 
+Para alguém que nunca viu a Plenna: 
+“Esqueci minha senha” é para contas ativas que perderam a senha. 
+“Ativação de cadastro” é para: 
+convites aceitos ainda sem senha 
+pós-compras ainda sem senha 
+cadastros iniciados mas não concluídos 
+Sempre que o sistema detecta que é caso de ativação (não de reset): 
+Esqueci minha senha mostra o mini overlay e oferece o botão de Concluir ativação, em vez de mandar código de recuperação. 
+7. Resumão final – Esqueci minha senha 
+Onde fica: link na tela Entrar, links em e-mails de segurança. 
+Objetivo: permitir redefinir senha exclusivamente para contas ativas. 
+Etapas: 
+Escolher canal (e-mail, WhatsApp, SMS) 
+Digitar e validar código de 6 dígitos (com contador de 30s e limites de tentativas) Definir nova senha (com confirmação e regras de complexidade) 
+Erros e desvios: 
+Conta não encontrada → mensagem “não encontramos conta” 
+Cadastro pendente → mini overlay com botão “Concluir ativação da minha conta” Código errado ou expirado → mensagens específicas 
+Muitas tentativas → conta temporariamente bloqueada, direcionar para suporte Conexão com demais fluxos: 
+Depois de Esqueci, o usuário volta para Entrar com o e-mail/telefone preenchido
+Depois de Entrar, o usuário sempre passa pela tela de escolha de painel, e o painel selecionado passa a ser o padrão até ele sair ou trocar no menu/avatar. 
+Assim, você tem agora o fluxo de Esqueci minha senha alinhado com: 
+Entrar 
+Ativação de cadastro 
+Convites 
+Pós-compra 
+Regras de painel
+*Painel/Fluxo - Aluno
+Painel/Fluxo - Aluno/Comprador 
+1. Navegação geral do Aluno 
+1.1 Como o aluno entra no Painel do Aluno 
+Ele cai em Minhas compras quando: 
+Escolhe "Acessar minhas compras" na tela "Como você quer acessar a Plenna?" Clica em "Painel do Aluno" no avatar do Produtor 
+Clica em "Minhas compras" no avatar do Aluno 
+1.2 Menu do avatar do Aluno 
+No Painel do Aluno, no canto superior direito: 
+Dashboard do Produtor 
+Minhas compras 
+Minhas assinaturas 
+Minhas faturas 
+Suporte & ajuda 
+Sair da conta 
+Minhas faturas só existe aqui. 
+O botão de WhatsApp flutuante aparece em todas as telas do lado Aluno como canal rápido. 2. Minhas compras 
+2.1 O que aparece 
+Minhas compras mostra todos os produtos comprados pelo aluno, independente de: Pagamento único BR ou Global 
+Assinatura mensal BR ou Global 
+Contrato recorrente BR 
+E independente do estado atual de acesso: 
+Acesso ativo 
+Acesso temporariamente bloqueado 
+Acesso encerrado 
+Ou seja, é a tela "meus produtos". 
+2.2 Layout 
+Título: "Minhas compras" 
+Campo de busca: "Buscar..." 
+Botão no topo direito: "Minhas assinaturas" (leva para a tela Minhas assinaturas) Lista de cards em grade (4 por linha no desktop): 
+Cada card tem: 
+Imagem/logo do produto 
+Nome do produto 
+Selo de acesso simples: 
+Acesso ativo 
+Acesso temporariamente bloqueado 
+Acesso encerrado 
+Ícone de 3 pontinhos no canto superior direito 
+2.3 Comportamento de clique
+Se o acesso estiver ativo 
+Clique no card → vai direto para a Área de membros do produto 
+A Área de membros abre na aba de Entregáveis 
+Clique nos 3 pontinhos → "Ver detalhes do produto" 
+Se o acesso estiver bloqueado ou encerrado 
+Clique no card → abre Detalhes do produto 
+Clique nos 3 pontinhos → também abre Detalhes do produto 
+3. Detalhes do produto 
+3.1 Entrada 
+Vem sempre de Minhas compras: 
+Card clicado quando o acesso não está ativo 
+3 pontinhos → "Ver detalhes do produto" 
+3.2 Função da tela 
+Explicar o que o aluno tem direito naquela compra (produto, categorias de acesso, entregáveis) Mostrar estado de acesso e o que o aluno pode fazer nesse estado 
+Ela não fala de: 
+valor 
+parcelamento 
+método de venda 
+método de pagamento 
+inadimplência detalhada 
+A parte financeira fica em Minhas faturas e Detalhes da compra. 
+3.3 Layout 
+Topo 
+Botão "Voltar" → volta para Minhas compras 
+Título: "Detalhes do produto" 
+Card do produto 
+Imagem/logo 
+Nome do produto 
+Selo de acesso: 
+"Acesso ativo" 
+"Acesso temporariamente bloqueado" 
+"Acesso encerrado" 
+Aviso de estado de acesso 
+Acesso ativo: 
+pode não ter aviso, ou um texto leve tipo "Você tem acesso a este produto". Acesso temporariamente bloqueado: 
+"Seu acesso a este produto está temporariamente bloqueado por pendências de pagamento." Acesso encerrado: 
+"Seu acesso a este produto foi encerrado." 
+Logo abaixo, motivo do encerramento: 
+exemplo: "Motivo: fim do período contratado." 
+"Motivo: cancelamento solicitado em 10/04/2025."
+"Motivo: cancelamento por inadimplência após 30 dias de atraso." 
+Bloco "Sobre este produto" 
+Pequena descrição do produto vinda do cadastro. 
+Bloco "O que você tem acesso" 
+Lista em alto nível, por categoria. Exemplos: 
+Curso principal 
+Comunidade ou grupo 
+Encontros ao vivo 
+Bônus 
+Só aparecem as categorias que de fato fazem parte da oferta comprada. 
+Bloco "Entregáveis desta compra" 
+Lista de entregáveis específicos da compra: 
+Nome do entregável 
+Tipo (curso, PDF, grupo, acesso a ferramenta, etc.) 
+Pequena descrição 
+Sem links clicáveis. Links e acessos ficam dentro da Área de membros. 
+Área de ações no rodapé 
+7.1 Quando acesso está ativo 
+Botão principal: 
+"Entrar na área de membros" 
+Leva para a Área de membros do produto (aba Entregáveis). 
+7.2 Quando acesso está temporariamente bloqueado 
+Sem botão de entrar. Mostramos: 
+Botão "Regularizar" 
+Leva para Minhas faturas já filtrado naquela venda 
+ou direto para "Ver detalhes da compra" correspondente, onde ele vê as cobranças, consegue copiar link de pagamento etc. 
+Botão "Renegociar" 
+Leva para a página "Alternativas para negociação" daquela venda, onde ele pode solicitar renegociação. 
+7.3 Quando acesso está encerrado e a oferta ainda está ativa 
+Sem botão de entrar. Mostramos: 
+Botão "Reativar acesso" 
+Se a oferta ainda está ativa: 
+leva para o checkout daquela oferta para uma nova compra, 
+o aluno faz uma nova assinatura ou novo contrato. 
+Se a oferta já não está ativa: 
+ao clicar, mostra mensagem: 
+"Infelizmente esta oferta não está mais ativa. Fale com o vendedor do produto." e não abre checkout. 
+7.4 Quando acesso está encerrado e oferta não está ativa 
+Mesmo comportamento do caso acima:
+Botão "Reativar acesso" leva apenas para a mensagem dizendo que a oferta não está ativa e orientando falar com o vendedor. 
+4. Minhas assinaturas 
+4.1 O que entra aqui 
+Minhas assinaturas mostra todas as compras que geram ou geraram recorrência ou vínculo de acesso, incluindo: 
+Assinaturas mensais BR 
+Assinaturas mensais Global 
+Contratos recorrentes BR 
+Vendas únicas (BR e Global) que geraram ao menos um pagamento e um período de acesso Regra: 
+Só aparece aqui aquilo que teve pelo menos 1 pagamento feito. 
+Cada linha representa um vínculo "produto + plano", não cada fatura isolada. 4.2 Layout - estilo Hubla, sem subtexto 
+Topo 
+Botão "Voltar" → volta para Minhas compras 
+Título: "Minhas assinaturas" 
+Campo de busca: "Buscar..." 
+Botão: "Minhas compras" 
+Seções: 
+Ativas 
+Bloqueadas 
+Encerradas 
+Cada linha: 
+Imagem/logo 
+Nome 
+Badges opcionais 
+Seta ">" 
+4.3 Critérios 
+Ativas: acesso válido hoje. 
+Bloqueadas: acesso suspenso por pendências, mas recuperável. 
+Encerradas: sem acesso (fim, cancelamento, inadimplência consolidada). 4.4 Clique 
+Sempre leva para "Ver detalhes da compra". 
+5. Minhas faturas 
+5.1 Acesso 
+Somente pelo avatar do Aluno. 
+5.2 Função 
+Extrato de vendas do aluno, uma linha por venda. 
+5.3 Layout 
+Filtros: 
+Data, Produto, Status, Método de venda, Método de pagamento 
+Tabela:
+Data de emissão 
+Status da venda 
+Produto 
+Método de venda 
+Método de pagamento (último bem sucedido) 
+Valor 
+3 pontinhos → "Ver detalhes da compra" 
+6. Ver detalhes da compra 
+6.1 Cabeçalho 
+Nome do aluno 
+Resumo financeiro da venda 
+Status da venda 
+Data de emissão 
+ID da compra 
+6.2 Extrato 
+Tabela: 
+Data vencimento 
+Data pagamento 
+Status financeiro 
+Método pagamento 
+Valor 
+Status possíveis: 
+Paga, Em aberto, Vencida, Inadimplente, Reembolsada, Cancelada, Chargeback, Contestada 6.3 3 pontinhos por linha 
+Se pendente, vencida ou inadimplente → copiar link de pagamento. 
+7. Alternativas de negociação e cancelamento 
+7.1 Renegociação 
+Botão → confirmação → registro de pedido. 
+7.2 Cancelamento em até 7 dias 
+Botão → confirmação → registro. 
+Se >7 dias → instrução: falar com atendimento + link WhatsApp.
+*Painel - Configurações do aluno/usuário
+Configuracoes_Aluno Completo (tela configurações dentro do painel do aluno).docx 
+1. Acesso e menu do avatar 
+1.1 Menu do avatar no Painel do Aluno 
+No Painel do Aluno, o menu do avatar no topo direito fica assim: 
+Dashboard do Produtor 
+Minhas compras 
+Minhas assinaturas 
+Minhas faturas 
+Configurações do aluno 
+Suporte & ajuda 
+Sair da conta 
+Clicando em Dashboard do Produtor ele cai no fluxo normal de escolha de conta de Produtor (conta principal, contas em que sou colaborador etc.). 
+Clicando em Configurações do aluno ele abre o painel descrito abaixo. 
+Configurações do Produtor continua sendo acessada pelo Painel do Produtor, como você já definiu. 2. Estrutura geral de Configurações do aluno 
+Nome da página: Configurações do aluno 
+2.1 Cabeçalho e banner 
+No topo da página: 
+Título: Configurações do aluno 
+Subtexto: 
+"Ajuste seus dados pessoais e a forma como você usa a Plenna como aluno." 
+Logo abaixo do título aparece um banner sugestivo de Produtor, visível sempre que o usuário ainda não tiver cadastro de Produtor aprovado: 
+Conteúdo do banner (exemplo de texto): 
+Título: 
+"Vire um infoprodutor na Plenna"
+Texto: 
+"Você já usa a Plenna como aluno. Se quiser vender seus próprios cursos e mentorias, ative sua conta de Produtor e comece a monetizar o seu conhecimento." 
+Botão: 
+"Ativar conta de Produtor" 
+Onde esse banner aparece: 
+Em Minhas compras (Painel do Aluno) 
+Em Configurações do aluno 
+O que acontece ao clicar: 
+Leva o usuário para o fluxo de Cadastro de Produtor no painel de Configurações do Produtor, exatamente como já especificado. 
+Regras de exibição: 
+Antes de iniciar cadastro de Produtor: 
+Banner aparece em Minhas compras e Configurações do aluno, convidando para se tornar Produtor. Cadastro de Produtor em andamento: 
+Banner pode mudar o texto para algo como: 
+"Seu cadastro de Produtor está em análise. Assim que for aprovado, você terá acesso a todos os recursos de venda." 
+Cadastro de Produtor aprovado: 
+Banner de “virar infoprodutor” desaparece de Minhas compras e Configurações do aluno. Nos painéis do Produtor continuam valendo os banners normais de status que você já tem. 
+Dados sensíveis de Produtor (CPF, CNPJ, endereço, data de nascimento etc.) continuam não aparecendo aqui e só podem ser visualizados/ajustados nas Configurações do Produtor. 
+2.2 Abas de Configurações do aluno 
+Abaixo do cabeçalho (e do banner) vem a faixa de abas, no mesmo estilo visual das abas do Produtor: 
+Perfil
+Formas de pagamento salvas 
+Acesso e segurança 
+Estornos e cancelamentos 
+Cada aba abre um conteúdo em página inteira, seguindo o mesmo layout do painel do Produtor, mas com bem menos informação. 
+3. Aba "Perfil" 
+3.1 Objetivo 
+Permitir que o aluno ajuste: 
+Avatar do Painel do Aluno 
+Nome completo 
+Nome de usuário 
+E-mail de acesso 
+Telefone principal 
+Idioma da interface 
+Redes sociais básicas (Instagram, TikTok) 
+São dados da pessoa usuária da Plenna, não dados fiscais de Produtor. 
+3.2 Layout 
+Elementos da aba: 
+Título interno: Perfil 
+Subtexto: 
+"Atualize seus dados pessoais e como você aparece na Plenna como aluno." 
+Blocos em ordem: 
+Avatar do aluno 
+Dados básicos da conta 
+Redes sociais 
+Aviso sobre dados adicionais
+3.2.1 Avatar do aluno 
+Box quadrado à esquerda com ícone de upload, escrito algo como: 
+"Adicionar foto do aluno" 
+Texto de apoio abaixo: 
+"Esta foto aparece apenas no seu Painel do Aluno. O avatar do Produtor é configurado separadamente." 
+Fluxo: 
+Clicar no box abre seletor de arquivo. 
+Aceita JPEG, PNG, GIF, SVG, com texto de recomendação de tamanho (ex: 440px x 440px). Ao salvar, atualiza somente o avatar do Painel do Aluno. 
+Regra importante: 
+Avatar do aluno e avatar do Produtor são independentes. 
+Alterar aqui não muda a foto usada em páginas públicas do Produtor ou no painel do Produtor. 3.2.2 Dados básicos da conta 
+Campos: 
+Nome completo 
+Campo texto único. 
+É o mesmo campo de Nome completo que aparece em Configurações do Produtor. Alterar aqui altera também no Produtor, e vice versa. 
+Nome de usuário 
+Campo texto. Exemplo de placeholder: "seu_usuario". 
+Campo compartilhado com Configurações do Produtor. Se o Produtor alterar lá, muda aqui, e o contrário também. 
+E-mail de acesso 
+Campo somente leitura, exibindo o e-mail atual. 
+Botão ao lado: "Alterar e-mail"
+Fluxo de alteração: 
+Clica em "Alterar e-mail" 
+Abre campo "Novo e-mail" 
+Valida formato e se já existe conta com esse e-mail 
+Envia código de confirmação para o novo e-mail 
+Campo "Digite o código enviado para [novo e-mail]" 
+Ao confirmar o código, atualiza o e-mail de acesso da conta inteira (Aluno + Produtor). Telefone principal 
+Campo somente leitura com o número atual. 
+Botão ao lado: "Alterar telefone" 
+Fluxo de alteração: 
+Clica em "Alterar telefone" 
+Campo para "Novo telefone" 
+Envia código via WhatsApp ou SMS para o novo número 
+Campo "Digite o código enviado para [telefone]" 
+Ao confirmar, atualiza o telefone principal da conta inteira. 
+Idioma da interface 
+Select com opções: 
+Português (Brasil) 
+Espanhol 
+Inglês 
+Subtexto: 
+"Vale para o Painel do Aluno e do Produtor. Não muda o idioma dos conteúdos dos cursos." Compartilhamento: 
+Nome completo
+Nome de usuário 
+E-mail de acesso 
+Telefone principal 
+Idioma da interface 
+são campos compartilhados com as Configurações do Produtor, sempre com rótulos idênticos. 
+Se o usuário mudar qualquer um deles aqui, a alteração reflete na configuração do Produtor. Se ele mudar no Produtor, reflete de volta aqui. 
+Botão no fim do bloco: 
+"Salvar alterações" 
+3.2.3 Redes sociais 
+Bloco: 
+Título: "Redes sociais" 
+Subtexto curto: "Opcional. Pode ser usado em áreas de membros ou certificados." Campos: 
+Instagram 
+Placeholder: "https://instagram.com/seuusuario" 
+TikTok 
+Placeholder: "https://www.tiktok.com/@seuusuario" 
+São campos opcionais, focados mais em experiência do aluno. 
+3.2.4 Aviso sobre dados adicionais 
+No final da aba Perfil, um texto informativo: 
+"Alguns dados adicionais, como CPF, CEP, data de nascimento e outros dados sensíveis, podem ser solicitados em determinados fluxos para fins fiscais e de segurança. 
+Esses dados não aparecem nas Configurações do aluno. Caso você seja Produtor, é possível revisar e atualizar essas informações apenas nas Configurações do Produtor, seguindo as regras de análise e aprovação." 
+Regras:
+Mesmo depois que o cadastro de Produtor estiver totalmente aprovado, dados sensíveis continuam sem aparecer aqui e não podem ser alterados pelas Configurações do aluno. 
+Toda a parte fiscal, KYC e documentos só é vista e alterada na área de Produtor. 
+4. Aba "Formas de pagamento salvas" 
+4.1 Objetivo 
+Mostrar, de forma bem simples, quais meios de pagamento a pessoa já vinculou à conta com aceites que permitem uso futuro em compras e renovações, sem explicar detalhes de cobrança automática. 
+Não mostra modelo de venda, só o tipo de meio de pagamento. 
+Exemplos: 
+Cartão de crédito salvo e autorizado para renovações 
+Pix recorrente vinculado à conta bancária 
+Outros meios de pagamento que tenham autorização para uso em compras futuras 4.2 Layout 
+Título: Formas de pagamento salvas 
+Subtexto: 
+"Essas são as formas de pagamento associadas à sua conta na Plenna para agilizar compras e renovações." 
+Lista central: 
+Para cada forma de pagamento: 
+Ícone ou logotipo do meio de pagamento 
+Bandeira do cartão, ícone geral de cartão, ícone de Pix etc. 
+Descrição curta, por exemplo: 
+"Cartão de crédito - final 1234" 
+"Pix vinculado" 
+uma tag discreta: 
+"Em uso em compras anteriores" 
+Regras visuais:
+Não exibir modelo de venda (nada de Pagamento único, Assinatura, Contrato). Não escrever explicitamente "cobramos direto da sua conta" ou "débito automático". Não exibir botões de ação tipo "Remover" ou "Definir padrão". 
+Rodapé do bloco: 
+Texto simples: 
+"Se você precisar adiionar alguma forma de pagamento ou alterar alguma informação, fale com o time Plenna pelo Suporte." link para faalr com time que leva direto ao whatsapp de um especialista. 
+Regras de negócio: 
+Aparece aqui todo meio de pagamento em que o usuário tenha, em algum checkout, marcado aceites específicos que permitam uso futuro: 
+Exemplo: autorizou Pix recorrente que usa saldo da conta bancária. 
+A lista é apenas informativa, para ele saber que existem formas de pagamento associadas. 
+Eventuais alterações ou cancelamentos são mediadas pelo atendimento, não por um clique nessa tela. 
+5. Aba "Acesso e segurança" 
+5.1 Objetivo 
+Concentrar as ações ligadas a segurança de acesso: 
+Troca de senha 
+Encerrar sessões em todos os dispositivos 
+Lembrando: 
+E-mail e telefone são exibidos e alterados na aba Perfil, mas o fluxo de validação é compartilhado com o Produtor. 
+5.2 Layout 
+Título: Acesso e segurança 
+Subtexto: 
+"Gerencie a segurança da sua conta na Plenna." 
+Blocos: 
+5.2.1 Senha de acesso
+Texto: 
+"Altere sua senha sempre que achar necessário ou se tiver percebido qualquer atividade estranha." Botão: "Alterar senha" 
+Fluxo: 
+Clicar no botão abre uma modal: 
+Campo: "Senha atual" 
+Campo: "Nova senha" 
+Campo: "Confirmar nova senha" 
+Lista das regras mínimas de senha: 
+Pelo menos 8 caracteres 
+Pelo menos uma letra maiúscula 
+Pelo menos uma letra minúscula 
+Pelo menos um número 
+Validações: 
+Senha atual correta 
+Nova senha atende às regras 
+Nova senha é diferente da atual 
+Nova senha = confirmar nova senha 
+Ao salvar: 
+Atualiza a senha de acesso da conta inteira 
+Opcionalmente, pode perguntar: 
+"Você quer sair desta conta em todos os dispositivos?" 
+Mostra mensagem de sucesso. 
+5.2.2 Encerrar sessões 
+Título interno: "Encerrar sessões"
+Texto: 
+"Se você entrou em computadores compartilhados ou desconfia de algum acesso, saia da sua conta em todos os dispositivos." 
+Botão: "Sair de todos os dispositivos" 
+Fluxo: 
+Clica no botão 
+Modal de confirmação: 
+Texto: 
+"Tem certeza que deseja sair da sua conta em todos os dispositivos? Você precisará fazer login novamente." 
+Botões: "Cancelar" e "Sair de todos" 
+Ao confirmar: 
+Encerra todas as sessões ativas da conta 
+Redireciona para a tela de login 
+6. Aba "Estornos e cancelamentos" 
+6.1 Objetivo 
+Dar ao aluno uma visão rápida e simples de tudo que já teve algum tipo de estorno ou cancelamento: 
+Reembolso 
+Cancelamento 
+Contestação 
+Chargeback 
+Sem virar um mini relatório avançado, porque os detalhes já existem em Minhas faturas e no extrato detalhado. 
+6.2 Layout 
+Título: Estornos e cancelamentos 
+Subtexto:
+"Veja um resumo dos estornos, cancelamentos e contestações relacionados às suas compras. Para detalhes completos, acesse Minhas faturas." 
+6.2.1 Filtros leves 
+Logo acima da lista, apenas filtros básicos: 
+Filtro de período 
+Select: Últimos 30 dias, 3 meses, 12 meses, Personalizado 
+Campo de busca simples (opcional) 
+Busca por nome do produto ou ID de fatura, se você quiser manter consistente com Minhas faturas. Nada de filtros avançados aqui. O objetivo é ser mais amigável que o extrato. 6.2.2 Lista de estornos e cancelamentos 
+Tabela ou lista em linhas simples, com as seguintes colunas: 
+Data 
+Produto 
+Tipo 
+Valor 
+Ações 
+Campos: 
+Data 
+Data da movimentação de estorno/cancelamento. 
+Produto 
+Nome do produto ou oferta principal ligada àquela compra. 
+Tipo 
+Um destes valores: 
+Contestação 
+Reembolso 
+Cancelamento
+Chargeback 
+Valor 
+Valor envolvido no estorno/cancelamento. 
+Pode ser o valor total da compra ou somente o valor estornado, conforme sua lógica financeira. Ações 
+Ícone de 3 pontinhos no final da linha. 
+Ao clicar, abre um pequeno menu com: 
+"Ver detalhes" 
+6.2.3 Navegação entre páginas 
+Em vez de botão "Ver mais", usa paginação igual do extrato, como na imagem que você mandou: Texto: "Página X de Y" 
+Botões: 
+Primeira página « 
+Página anterior < 
+Próxima página > 
+Última página » 
+Todos com o mesmo estilo visual do restante da plataforma. 
+6.2.4 Ver detalhes 
+Ao clicar em "Ver detalhes" nos 3 pontinhos: 
+Leva para a mesma página de Detalhes da compra usada em Minhas faturas e no extrato geral. Lá o aluno vê: 
+Linha do estorno/cancelamento 
+Linha da compra original 
+Demais eventos daquela compra (cobranças, tentativas, etc.) 
+Não existe botão "Ver mais" nessa aba. Toda a navegação é pela paginação padrão de extrato.
+7. Regras de espelhamento e dados sensíveis 
+7.1 Campos compartilhados com Configurações do Produtor 
+Campos que são compartilhados e devem ter mesma comunicação visual e textual nos dois lugares: Nome completo 
+Nome de usuário 
+E-mail de acesso 
+Telefone principal 
+Idioma da interface 
+Regras: 
+São armazenados em uma única entidade de usuário. 
+Se o aluno alterar em Configurações do aluno, esses campos mudam automaticamente na seção equivalente de Configurações do Produtor. 
+Se ele alterar em Configurações do Produtor, o mesmo aparece atualizado na aba Perfil do aluno. Em ambos os lugares, os labels são exatamente iguais: 
+"Nome completo" 
+"Nome de usuário" 
+"E-mail de acesso" 
+"Telefone principal" 
+"Idioma da interface" 
+7.2 Campos exclusivos do aluno 
+Avatar do aluno 
+Instagram 
+TikTok 
+Lista simplificada de "Formas de pagamento salvas" 
+Aba "Estornos e cancelamentos" inteira 
+Esses campos não se misturam com a parte de Produtor.
+7.3 Dados sensíveis exclusivos do Produtor 
+CPF, CNPJ, razão social 
+CEP e endereço fiscal 
+Data de nascimento usada para KYC 
+Documentos enviados (RG, CNH, contrato social etc.) 
+Dados bancários (contas de recebimento, Pix do Produtor) 
+Métodos de venda, taxas e prazos 
+Colaboradores, dispositivos e segurança avançado da conta de Produtor 
+Regras: 
+Esses dados não aparecem nas Configurações do aluno. 
+Mesmo depois do cadastro de Produtor estar totalmente aprovado, continuam visíveis e editáveis só nas Configurações do Produtor, respeitando as travas que você já definiu. 
+Se o aluno preencher CPF, CEP, data de nascimento ou outras informações sensíveis em qualquer fluxo, esses campos podem ser vistos e geridos somente na parte de Produtor. 
+7.4 Idioma nas duas configurações 
+O campo "Idioma da interface" da aba Perfil do aluno é o mesmo que você pode mostrar na área de Produtor. 
+Mudar o idioma em qualquer uma das duas telas muda a linguagem: 
+da tela de login 
+do Painel do Aluno 
+do Painel do Produtor
+*Painel/Fluxo - Produtor
+Painel/Fluxo “Boas-vindas / Escolha de conta (Produtor)” 
+1. Função da tela 
+A tela “Boas-vindas / Escolha de conta (Produtor)” é a porta de entrada para o Painel do Produtor, sempre que o usuário escolhe usar a Plenna como parceiro. 
+Ela serve para o usuário responder, de forma simples: 
+“Com qual conta de produtor eu quero entrar agora?” 
+E essa escolha pode ser feita entre três contextos: 
+Conta principal - a conta própria de produtor daquele e-mail. 
+Contas em que sou colaborador - contas de outros produtores nas quais ele foi convidado a atuar. Acesso dos meus colaboradores - quando ele, como dono, quer ver sua própria conta com a visão de um colaborador específico. 
+Depois que ele escolhe, a Plenna leva direto para o Painel do Produtor - Início correspondente e mantém esse contexto até ele trocar de conta ou sair. 
+2. Quando a tela aparece 
+2.1 Entrada depois do login 
+Fluxo padrão: 
+Usuário entra na Plenna por: 
+Tela Entrar 
+Conclusão de cadastro (Criar conta) 
+Ativação de cadastro 
+Ele vê a tela “Como você quer acessar a Plenna?”, com duas opções: 
+“Acessar minhas compras” 
+“Acessar como parceiro” 
+Ao clicar em “Acessar como parceiro”, a Plenna sempre mostra a tela “Boas-vindas / Escolha de conta (Produtor)”. 
+Mesmo que ele só tenha a conta principal, essa tela aparece, mostrando: 
+a Conta principal preenchida 
+e as outras seções em estado vazio, indicando que existe a possibilidade de mais contextos no futuro. 
+2.2 Entrada via menu do avatar - “Acessar outra conta” 
+Dentro do Painel do Produtor, no menu do avatar, existe a opção: 
+“Acessar outra conta” (ou nome equivalente que vocês definirem) 
+Ao clicar: 
+O usuário volta para a mesma tela “Boas-vindas / Escolha de conta (Produtor)”, com as três seções. Isso funciona tanto se ele tiver uma só conta quanto se tiver múltiplos contextos. 3. Relação entre conta principal e colaboradores 
+3.1 Regra base de conta 
+Cada e-mail tem uma única conta principal na Plenna. 
+Esse e-mail pode: 
+Usar o Painel do Produtor na sua conta principal. 
+Ser convidado como colaborador em contas de outros produtores. 
+Ter seus próprios colaboradores cadastrados nas Configurações da conta principal.
+Toda relação de acesso gira em torno de e-mails: 
+O dono da conta convida o colaborador pelo e-mail dele. 
+O vínculo é sempre entre: 
+Conta principal do produtor 
+e E-mail do colaborador 
+3.2 Convite de colaboradores e exclusividade de e-mail 
+Na página Configurações → Colaboradores do Painel do Produtor: 
+O dono da conta convida colaboradores informando o e-mail de cada um. 
+Cada colaborador tem seu próprio e-mail no vínculo. 
+Regras importantes: 
+Não é possível ter dois colaboradores com o mesmo e-mail na mesma conta. O mesmo e-mail pode ser colaborador de várias contas de produtores diferentes, mas em cada conta ele aparece uma única vez. 
+As permissões que o dono define para esse colaborador: 
+Determinam o que ele pode ver e alterar dentro da conta. 
+Podem ter impacto operacional e financeiro real na conta principal: 
+Exemplo: ajuste em produtos, ofertas, preços, turmas, comunicação, integrações etc. As “consequências” podem ser pequenas ou grandes, dependendo do nível de acesso concedido. 3.3 Isolamento entre contas do mesmo e-mail 
+Um ponto fundamental: 
+Tudo o que o colaborador vê quando entra como colaborador diz respeito apenas à conta principal daquele produtor que o convidou. 
+A Plenna não mostra: 
+Outras contas em que o colaborador atue como produtor. 
+Outras contas nas quais ele possa ser colaborador. 
+Dados que não tenham relação com a conta mestra na qual ele está atuando naquele momento. Da mesma forma: 
+O dono da conta nunca enxerga a conta principal do colaborador em outros contextos. Mesmo ao acessar “Acesso dos meus colaboradores”, o dono está sempre vendo a própria conta, com o filtro de permissões daquele colaborador, e não a vida paralela dele em outras contas. 3.4 Tipos de contexto mostrados na tela 
+A tela pode exibir até três tipos de contexto: 
+Conta principal - sempre existe e sempre aparece. 
+Contas em que sou colaborador - aparecem quando esse e-mail foi convidado para contas de outros produtores. 
+Acesso dos meus colaboradores - aparece quando esse produtor tem colaboradores cadastrados e a funcionalidade de ver a conta com a visão deles está habilitada. 
+Quando uma dessas seções não tiver dados, ela continua sendo exibida, com um estado vazio do tipo: 
+“Nenhuma conta em que você é colaborador ainda.” 
+“Nenhum colaborador com acesso configurado ainda.” 
+4. Layout da tela 
+4.1 Estrutura geral
+Fundo padrão da interface Plenna. 
+Logo da Plenna centralizada no topo. 
+Nenhum menu lateral e nenhum menu de avatar nessa tela. 
+Conteúdo principal em um card grande, centralizado. 
+4.2 Card principal 
+O card reúne o conteúdo da tela. 
+Elementos: 
+Título 
+“Boas-vindas, [Primeiro nome]” 
+Exemplo: “Boas-vindas, João” 
+Subtítulo 
+“Selecione com qual conta de produtor você deseja acessar agora.” 
+Três blocos, nesta ordem: 
+Conta principal 
+Contas em que sou colaborador 
+Acesso dos meus colaboradores 
+Cada bloco tem: 
+Um rótulo 
+Uma lista de cards clicáveis, ou um estado vazio quando não houver nenhum item. 5. Bloco 1 - Conta principal 
+5.1 Quando aparece 
+Aparece sempre, porque todo usuário que chegou até essa tela tem acesso ao Painel do Produtor em algum nível. 
+A diferença entre usuários está nas permissões internas desse painel, não na existência da conta principal. 
+5.2 Conteúdo do card 
+Rótulo do bloco: 
+“Conta principal” 
+Card único: 
+Avatar ou foto da conta principal: 
+Se o usuário tiver foto de perfil, mostra a foto. 
+Se não tiver, mostra o avatar com a inicial do nome. 
+Nome completo 
+Ex.: “João Mansour” 
+E-mail principal 
+Ex.: joaomansour12345@gmail.com 
+(Opcional) Uma linha pequena do tipo: 
+“Dono da conta” 
+O card inteiro é clicável, com destaque ao passar o mouse ou ao tocar. 
+6. Bloco 2 - Contas em que sou colaborador 
+6.1 Quando aparece 
+É exibido sempre como bloco, mas: 
+Se o usuário ainda não é colaborador de ninguém, mostra um estado vazio.
+Se ele já é colaborador de uma ou mais contas, lista essas contas. 
+6.2 Conteúdo do bloco 
+Rótulo: 
+“Contas em que sou colaborador” 
+Estado com contas: 
+Para cada conta em que ele é colaborador, um card com: 
+Avatar ou foto da conta principal daquele produtor: 
+Ex.: foto logo da operação do Miguel, ou avatar com “M”. 
+Nome do produtor dono da conta 
+Ex.: “Miguel Souza dos Santos” 
+E-mail da conta do produtor 
+Ex.: miguel@empresa.com 
+Badge ou texto pequeno: 
+“Colaborador” 
+Cada card é clicável e ocupa uma linha. 
+Estado vazio (quando não houver contas): 
+Dentro do bloco, um texto do tipo: 
+“Você ainda não é colaborador em nenhuma outra conta de produtor.” 
+7. Bloco 3 - Acesso dos meus colaboradores 
+7.1 Quando aparece 
+O bloco é sempre exibido na tela, mas o conteúdo muda: 
+Se a conta principal ainda não tem colaboradores com painel habilitado, aparece só o estado vazio. Se já existem colaboradores cadastrados, cada um pode aparecer como um item, conforme as regras de permissão que vocês definirem. 
+7.2 Conteúdo do bloco 
+Rótulo: 
+“Acesso dos meus colaboradores” 
+Quando houver colaboradores com esse tipo de acesso: 
+Para cada colaborador que o dono pode “simular” a visão, um card com: 
+Avatar ou foto da conta principal do dono 
+Isso reforça visualmente que ele continuará na conta dele, só mudando a visão. Ao lado, as informações do colaborador: 
+Nome do colaborador 
+Ex.: “Lucas Andrade” 
+E-mail do colaborador 
+Ex.: lucas@empresa.com 
+Badge ou texto pequeno: 
+“Ver minha conta como este colaborador” 
+Quando não houver nenhum colaborador com esse tipo de acesso: 
+Texto do tipo: 
+“Você ainda não configurou nenhum colaborador com acesso simulado à sua conta.” 8. O que acontece ao clicar em cada tipo de card 
+8.1 Ao clicar em “Conta principal”
+A Plenna define o contexto atual como a conta principal desse e-mail. 
+O usuário é levado para: 
+Painel do Produtor - Início da conta principal. 
+Dentro desse painel: 
+Ele vê os módulos que têm permissão para acessar. 
+Se for o dono com acesso total, vê tudo. 
+Se for alguém com permissão reduzida em algum cenário específico, o menu lateral respeita essas limitações. 
+No menu do avatar: 
+A opção “Acessar outra conta” abre novamente a tela de Boas-vindas. 
+8.2 Ao clicar em uma conta “em que sou colaborador” 
+A Plenna define o contexto atual como a conta daquele produtor. 
+O usuário é levado para: 
+Painel do Produtor - Início da conta mestra onde ele é colaborador. 
+Dentro desse painel: 
+Ele enxerga apenas o que o produtor permitiu: 
+Pode ver ou não ver outros colaboradores. 
+Pode ou não pode editar ofertas, membros, integrações, financeiro etc., dependendo das permissões. Se o produtor liberar todas as permissões possíveis, esse colaborador poderá atuar praticamente como um administrador daquela conta, com uma limitação importante: 
+Ele nunca terá permissão para excluir a conta principal. 
+Ou seja: 
+O colaborador nunca vê o que o produtor não quiser. 
+Mas, se o dono decidir dar acesso total (inclusive a ver outros colaboradores), o colaborador vai ver e conseguir agir de acordo com esse acesso. 
+No menu do avatar, dentro desse contexto: 
+A opção “Acessar outra conta” continua levando de volta para a tela de Boas-vindas, para que ele possa trocar entre: 
+Conta principal 
+Outras contas em que é colaborador 
+8.3 Ao clicar em “Acesso dos meus colaboradores” 
+A Plenna mantém o usuário dentro da sua própria conta principal, mas entra em modo de visualização com as permissões daquele colaborador. 
+O usuário é levado para: 
+Painel do Produtor - Início, porém filtrado pelas permissões do colaborador selecionado. Visualmente: 
+Surge uma faixa discreta, no topo da área de conteúdo, dizendo algo como: 
+“Você está visualizando sua conta como [Nome do colaborador].” 
+Características dessa faixa: 
+Discreta, não chamativa, sem poluir a interface. 
+Fácil de identificar, mas sem roubar atenção do painel. 
+Dentro desse modo: 
+O dono vê exatamente o que o colaborador veria:
+Módulos disponíveis 
+Menus 
+Tabelas 
+Limitações de acesso 
+Ele não vê nenhuma informação que pertença a outras contas do colaborador. Toda informação continua sendo da conta principal do dono. 
+Para sair desse modo: 
+Pode haver um botão na própria faixa, do tipo: 
+“Voltar para minha visão” 
+Ao clicar: 
+O Painel do Produtor volta para a visão normal da conta principal, com todas as permissões do dono. 
+9. Memória de contexto e troca de conta 
+Depois que o usuário escolhe um card na tela de Boas-vindas, aquele contexto fica ativo: até ele clicar em “Acessar outra conta”, 
+ou até sair da Plenna. 
+Se ele sair e entrar de novo: 
+Passa novamente por: 
+Login 
+Tela “Como você quer acessar a Plenna?” 
+Tela “Boas-vindas / Escolha de conta (Produtor)” 
+Isso garante que, a cada nova sessão, ele esteja consciente de com qual contexto de produtor está trabalhando.
+*Menus área interna Plenna
+Menus estrutura completa dentro da área interna Plenna. 
+MENU LATERAL (fixo à esquerda – visão Produtor) 
+Sempre presente no painel interno do Produtor. 
+O logotipo Plenna no topo esquerdo leva à landing externa. 
+O menu lateral exibe apenas seções de navegação operacional, enquanto o Menu (avatar superior direito) concentra tudo relacionado à conta, suporte e sistema. 
+1 Início - Página de aterrissagem interna com overview total: receita, ticket médio, métodos de pagamento e performance geral. 
+2 Vendas - Exibe lista e detalhamento de todas as vendas. <br>Sub Abas:<br>• Assinaturas<br>• Contratos de Recorrência<br>• Reembolsos / Chargebacks 
+3 Produtos - Gestão de produtos e ofertas criadas (criar, editar, ativar/desativar, link de checkout). 
+4 Relatórios - Exibe relatórios de vendas, desempenho, origem de tráfego, horários de pico, etc. 
+5 Afiliação - Mostra painel tipo marketplace com produtos liberados para afiliação e performance de afiliados. 
+6 Quem Indica - Programa de Indicações diretas (Indique e Ganhe). Mostra resultados, cadastros convertidos e comissões. 
+7 Integrações - Conexões ativas com plataformas externas e APIs da Plenna (CodeChat, áreas de membros, WhatsApp Cloud API, CRM futuro). 
+8 Financeiro - Seção financeira principal do produtor. <br>Subaba ÚNICA:Carteira (como você explicou). <br>Dentro dela, o produtor visualiza: <br>• Saldos (disponível, reserva, pagos a liberar, a receber, consolidado). <br>• Taxas e prazos personalizados da conta. <br>• Extratos de movimentação. <br>• Saques e históricos de repasses. <br>• Tabelas de liquidez (quanto entrou, saiu, foi retido). 
+9 Menu - Item final da lateral (substitui o antigo “Configurações”). <br>Ao clicar, abre o painel de menu completo no topo direito, com as opções de conta e navegação global. 
+MENU DO AVATAR (antigo “Configurações”) 
+> O Menu fica no canto superior direito, visível em qualquer tela interna. 
+> Ele substitui completamente a aba “Configurações” e concentra todas as ações de conta, suporte e sistema.
+Estrutura do MENU (Produtor) 
+1Painel do Aluno - Acesso direto à área principal do Aluno (sem trocar papel). Mostra painel “Olá, [nome]”, faturas, assinaturas e produtos. 
+2 Minhas Compras - Histórico detalhado de compras feitas pelo próprio produtor (igual ao painel do aluno). 
+3 Taxas e Prazos - Página geral (somente logados) que mostra todas as taxas padrão da Plenna e prazos operacionais (D+7, D+14, D+21, D+28, D+32). <br>Inclui: comparativo entre adquirentes (Stripe, Asaas, Pagar.me), taxa de saque (R$ 2,49), protection (0,4%) e chargeback. <br>CTA final: “Solicitar taxas melhores” (contato direto com o financeiro). | 
+4 Suporte & Ajuda - Direciona à Central de Ajuda (FAQ, WhatsApp, e-mail, vídeos tutoriais). Mesma base da landing externa. 
+5 Acessar outra conta - Lista contas vinculadas (co-produções, equipes, franquias). Permite alternar sem login novo. 
+6 Sair da conta - Sai do painel e leva para a página externa “Entrar”. 
+Estrutura do MENU (Aluno) 
+1 Dashboard do Produtor - Acesso direto ao painel do Produtor (sem botão “Trocar papel”). 
+2 Minhas Compras - Painel principal do aluno (imagem que você enviou): “Olá, [nome]”, botões “Histórico de Faturas” e “Minhas Assinaturas”. 
+3 Suporte & Ajuda - Abre a central de ajuda global. 
+4 Acessar outra conta - Troca de contas conectadas (co-produções, equipes). 5 Sair da conta - Redireciona para “Entrar”. 
+CABEÇALHO (fixo superior) 
+> Pra deixar claro: este não é um menu separado, é o topo fixo do painel. 
+> Ele aparece em todas as telas internas (Produtor e Aluno) e é composto por: 
+Logo Plenna (à esquerda) - Leva para a landing externa. 
+Filtros rápidos (centro) - Filtros dinâmicos de Produto, Moeda, Data e Taxas (visíveis apenas para o Produtor). 
+Avatar (à direita) - Abre o Menu de conta (aquele que substitui “Configurações”).
+Financeiro (Carteira) - Saldos, saques, reservas, taxas personalizadas e extratos. Mostra apenas o que é financeiro real e liquidez. 
+Relatórios / Vendas / Produtos - Movimentações, volume de vendas, origem, performance e métricas. Mostram dados comerciais e analíticos, não saldo financeiro. 
+Menu (avatar) Ações de conta, acesso entre papéis (Aluno/Produtor), taxas gerais, suporte e logout. Substitui totalmente o antigo “Configurações”. 
+HIERARQUIA VISUAL FINAL (PAINEL INTERNO) 
+PLENNA - PAINEL INTERNO (PRODUTOR) 
+│ 
+├── LATERAL (fixa) 
+│ ├── Início 
+│ ├── Vendas 
+│ │ ├── Assinaturas 
+│ │ ├── Contratos de recorrência 
+│ │ └── Reembolsos / Chargebacks 
+│ ├── Produtos 
+│ ├── Relatórios 
+│ ├── Afiliação 
+│ ├── Quem Indica 
+│ ├── Integrações 
+│ ├── Financeiro 
+│ │ └── Carteira 
+│ └── Menu (abre painel superior direito) 
+│ 
+└── TOPO FIXO 
+├── Logo Plenna
+├── Filtros (Produto / Moeda / Data / Taxas) └── Avatar → MENU DE CONTA 
+├── Painel do Aluno 
+├── Minhas Compras 
+├── Taxas e Prazos 
+├── Suporte & Ajuda 
+├── Acessar outra conta 
+└── Sair
+Painel - Início/Dashboard
+Painel de Início/Dashboard principal Plenna 
+O Painel de Início é a página principal do produtor dentro da Plenna. Ele serve para apresentar métricas de desempenho, gráficos de performance e indicadores operacionais, sem misturar valores financeiros. 
+É um painel visual, leve e estratégico, desenhado para leitura rápida e fácil interpretação — ideal para o produtor entender o que está acontecendo com suas vendas no período filtrado. 
+  
+Este painel não exibe saldos, taxas, extratos ou repasses. Essas informações pertencem apenas ao módulo Financeiro. 
+1. Filtros principais (linha superior) 
+Produto – Seleciona um produto específico ou mostra todos. 
+Modalidade – Define se as métricas exibidas serão BR, Global ou Geral (combina tudo). Moeda – Mostra a moeda original de cada venda (USD, BRL, EUR, etc.), mas os cálculos são sempre exibidos em Real (R$). 
+Data – Define o período de análise: hoje, últimos 7, 30, 90, 180 dias ou período personalizado.   Os filtros são automáticos — ao alterar qualquer um deles, o painel inteiro se atualiza em tempo real. 
+2. Blocos de métricas principais (topo) 
+Receita Total (R$) – Soma de todas as vendas confirmadas (pagas e a receber). Exclui pendentes, canceladas e reembolsadas. 
+Ticket Médio (R$) – Média do valor por venda no período filtrado. 
+Número Total de Vendas – Quantidade de vendas confirmadas e ativas (não inclui pendentes ou canceladas). 
+3. Gráfico de desempenho (central) 
+Mostra a evolução das vendas ao longo do tempo, sempre considerando apenas o que foi pago ou está previsto para receber. 
+Horizontal (X) – Período (dias, semanas ou meses). 
+Vertical (Y) – Valores de receita (R$). 
+Linha de tendência – Mostra crescimento, estabilidade ou queda no volume de vendas.
+4. Gráficos de Pizza (lateral direita) 
+Modelo de Recebimento – Percentual por método de pagamento: Cartão, Pix, Boleto, Wallets (Google Pay, Apple Pay) e Cartão Internacional. 
+Status de Pagamento – Divide o total entre Recebido (pagamentos confirmados) e A Receber (mensais e recorrentes futuros). 
+Produtos – Mostra a proporção da receita entre os produtos do produtor. 
+Método de Venda – Percentual de cada modelo: Pagamento Único (BR), Pagamento Único (Global), Mensal (BR), Mensal (Global) e Recorrente. 
+5. Métricas Detalhadas (Painel Enxuto e Operacional) 
+A seção inferior do painel mostra as métricas operacionais essenciais — os dados que realmente importam pro produtor acompanhar o ritmo das vendas. 
+Vendas Ativas – Quantidade total de vendas confirmadas e em andamento, incluindo Mensais e Recorrentes com pagamentos ativos. Representa o volume “vivo” de vendas da operação. Vendas Baixadas – Total de vendas encerradas de qualquer tipo — soma todas as vendas que deixaram de estar ativas no período, incluindo: vendas únicas concluídas, mensais encerradas, contratos recorrentes baixados, vendas canceladas, reembolsadas ou com chargeback.   Ou seja: “Vendas Baixadas” é tudo que saiu do ciclo ativo, independente da modalidade. Contratos Baixados – Mostra apenas os contratos recorrentes encerrados individualmente (término natural, cancelamento ou reembolso). Essa métrica é um subconjunto de “Vendas Baixadas”, mas aparece separadamente para o produtor entender quantos contratos recorrentes ele perdeu ou concluiu. 
+Checkout Abandonado – Número de clientes que chegaram até o checkout, preencheram dados e não efetuaram o pagamento. Inclui boletos não pagos, cartões recusados e tentativas não finalizadas. 
+Pendentes de Pagamento – Vendas confirmadas no sistema, mas sem pagamento inicial realizado (boletos emitidos ainda válidos, Pix não concluído ou recorrente aguardando entrada). Ticket Médio (R$) – Média do valor por venda (pagas + a receber) no período filtrado. Reflete a proporção entre valor total e número de vendas ativas. 
+6. Navegação 
+Logo interna da Plenna – leva sempre ao painel de Início. 
+Menu lateral – “Início” destacado como aba ativa. Clicar em “Vendas” leva ao painel geral de vendas. Demais abas (Financeiro, Relatórios, Integrações etc.) mantêm a navegação fixa. O painel é responsivo: em telas menores, as métricas ficam em duas colunas, mantendo clareza e hierarquia.
+7. Diferença entre Início e Financeiro 
+Painel | Foco | Mostra saldos? | Mostra extrato? | Mostra taxas? | Exibe métricas? Início | Desempenho e status operacional |   Não |   Não |   Não |   Sim Financeiro | Liquidez, saldos e extratos reais |   Sim |   Sim |   Sim |   Sim 
+8. Resumo funcional 
+O Painel de Início é a fotografia operacional do produtor — ele mostra: 
+• Quantas vendas estão ativas; 
+• Quantas foram encerradas; 
+• Quantos contratos foram baixados; 
+• Quantas oportunidades se perderam (checkout abandonado); 
+• Quantas vendas ainda não foram pagas; 
+• E quantas estão em atraso. 
+E fecha com o Ticket Médio, que sintetiza o desempenho financeiro das vendas de forma visual e fácil de comparar. 
+  
+Resumo final (métricas ativas no painel): 
+Vendas Ativas • Vendas Baixadas (todas as modalidades) • Contratos Baixados • Checkout Abandonado • Pendentes de Pagamento • Vendas com Atraso • Ticket Médio
+Painel - Vendas Completo
+Painel de Vendas – Estrutura Completa 
+PAINEL DE VENDAS – ESTRUTURA COMPLETA 
+1. Estrutura geral da aba Vendas (menu lateral) 
+- 
+Menu lateral (lado esquerdo) na área do produtor: 
+- Vendas (painel principal – visão geral) 
+- Assinaturas 
+- Central 
+- Assinaturas 
+- Contratos de recorrência 
+- Central 
+- Parcelas 
+- Contratos 
+- Devolutivas (Reembolsos, chargebacks, cancelamentos com devolução etc.) 
+Cada item abre um painel próprio em tela cheia. Dentro de Assinaturas e Contratos de recorrência, as abas (Central/Assinaturas/Parcelas/Contratos) mudam a “face” do painel. 
+2. Painel Vendas (aba “Vendas”) 
+- 
+2.1 Cards principais (topo) 
+Todos os valores aqui são líquidos (já descontadas taxas), mas seguem o filtro de status. 
+1) Valor líquido de vendas 
+- Soma líquida de todas as vendas consideradas pelos filtros de status. 
+- Inclui: Pagamento único BR, Pagamento único Global, Mensal BR, Mensal Global e Recorrente. - Quando “Paga” está ativo (sozinho): soma apenas vendas (ou partes de vendas) efetivamente pagas. 
+- Quando “Em aberto” está ativo: inclui também o valor previsto das vendas de modelo Mensal e Recorrente que já têm faturas futuras geradas (em aberto). 
+- “Pendente de pagamento” (fatura gerada sem pagamento) não entra no valor líquido, mesmo que filtrado. 
+2) Quantidade de vendas 
+- Número de vendas que compõem o valor líquido sob os filtros atuais. 
+- Se a venda não entra no valor líquido (ex.: pendente), também não entra na contagem.
+3) Faturas emitidas 
+- Total de faturas geradas, independentemente de status (pagas, reembolsadas, canceladas etc.). 
+2.2 Filtros do Painel Vendas 
+- 
+- Modelo: Todos (padrão), BR, Global. 
+- Método de venda: Pagamento único BR, Pagamento único Global, Mensal BR, Mensal Global, Recorrente. 
+- Método de pagamento: Pix, Boleto, Cartão, Cartão internacional. 
+- Status: Paga (padrão), Em aberto, Pendente de pagamento, Reembolsada, Chargeback, Contestada, Cancelada. 
+- Origem: Moeda usada na compra (BRL, USD, EUR etc.). 
+- Data: Hoje, Últimos 7 dias, Últimos 30 dias, Últimos 3 meses, Últimos 12 meses, Sempre, Personalizado. 
+- Busca: ID da venda, comprador, e-mail, produto. 
+2.3 Extrato de Vendas (tabela) 
+- 
+Colunas: Status, Data, ID da venda, Produto, Cliente, Método de pagamento, Método de venda, Origem (moeda + valor líquido), Valor líquido em BRL, Ações. 
+3. Assinaturas 
+- 
+3.1 Assinaturas – Central 
+Filtros: Data, Modelo, Método (Pix, Boleto, Cartão). 
+Cards principais: 
+1) Recebimentos do período – total líquido recebido no período. 
+2) Recuperação do período – total líquido recuperado de mensalidades vencidas. 3) Eventos de cobrança – total de ações (WhatsApp, ligação, e-mail, SMS). 
+Blocos inferiores: Em aberto, Vencidas, Devendo. 
+3.2 Assinaturas – Detalhada 
+Cards principais: Valor líquido de assinaturas, Quantidade de assinaturas. 
+Filtros: Modelo, Método de venda, Método de pagamento, Status (Paga, Em aberto, Vencida, Reembolsada, etc.), Origem, Data, Busca. 
+Tabela: Status, Data, ID, Produto, Cliente, Método de pagamento, Estágio (mês da cobrança), Origem, Valor líquido, Valor acumulado, Ações.
+4. Contratos de Recorrência 
+- 
+4.1 Central 
+Filtros: Data, Método de pagamento. 
+Cards principais: Recebimentos do período, Recuperação do período, Eventos de cobrança. Blocos inferiores: Em aberto, Inadimplentes, Devendo. 
+4.2 Parcelas 
+Cards principais: Valor líquido de parcelas, Quantidade de parcelas. 
+Filtros: Modelo, Método de venda, Método de pagamento, Status (Paga, Em aberto, Inadimplente, etc.), Parcela, Origem, Data, Busca. 
+Tabela: Status, Data, ID da parcela, Produto, Cliente, Método de pagamento, Parcela (1/12, 3/8), Valor líquido, Ações. 
+4.3 Contratos 
+Cards principais: Valor líquido de contratos, Quantidade de contratos. 
+Filtros: Modelo, Método de venda, Método de pagamento, Status (Pago, Em aberto, Inadimplente, etc.), Parcela (quantidade total), Origem, Data, Busca. 
+Tabela: Status, Data, ID, Produto, Cliente, Método de pagamento, Nº de parcelas, Valor líquido, Ações. 
+5. Devolutivas (Reembolsos / Chargebacks) 
+- 
+5.1 Cards principais 
+1) Quantidade de devolutivas no período. 
+2) Faturas geradas – total de faturas de origem vinculadas a devolutivas. 
+5.2 Filtros 
+- Modelo: BR / Global / Todos. 
+- Método de venda: Pagamento único BR, Global, Mensal, Recorrente. 
+- Método de pagamento: Pix, Boleto, Cartão. 
+- Tipo: Reembolso, Chargeback, Contestação, Cancelamento. 
+- Origem: Moeda. 
+- Data: período. 
+- Busca: ID, cliente, produto, ID da venda. 
+5.3 Tabela 
+Colunas: Status, Data, ID, Produto, Cliente, Método de venda, Método de pagamento, Origem (moeda + valor líquido devolvido), Valor devolvido líquido em BRL, Ações.

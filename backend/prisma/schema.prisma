@@ -7,6 +7,12 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum UserStatus {
+  ACTIVE
+  PENDING
+  BLOCKED
+}
+
 model User {
   id                      Int       @id @default(autoincrement())
   name                    String
@@ -16,10 +22,13 @@ model User {
   cpfCnpj                 String?   @map("cpf_cnpj")
   dataNascimento          String?   @map("data_nascimento")
   telefone                String?
+  phoneVerified           Boolean   @default(false) @map("phone_verified")
+  lastLoginAt             DateTime? @map("last_login_at")
   saldo                   Float     @default(0.00)
   totalTransacoes         Int       @default(0) @map("total_transacoes")
   avatar                  String?
   status                  Boolean   @default(true)
+  accountStatus           UserStatus @default(PENDING) @map("account_status")
   dataCadastro            DateTime  @default(now()) @map("data_cadastro")
   ipUser                  String?   @map("ip_user")
   transacoesAproved       Int       @default(0) @map("transacoes_aproved")
@@ -61,6 +70,8 @@ model User {
   integracaoUtmfy         String?   @map("integracao_utmfy")
   permission              String    @default("user")
   username                String?   @unique
+  hasPassword             Boolean   @default(true) @map("has_password")
+  purchaseOrigin          Boolean   @default(false) @map("purchase_origin")
   createdAt               DateTime  @default(now()) @map("created_at")
   updatedAt               DateTime  @updatedAt @map("updated_at")
 
@@ -75,6 +86,10 @@ model User {
   usersKey                UsersKey?
   indicados               User[]    @relation("UserIndicacao")
   indicador               User?     @relation("UserIndicacao", fields: [indicadorRef], references: [codeRef])
+  verificationCodes       VerificationCode[]
+  sessions                Session[]
+  purchases               Purchase[]
+  productAccess           ProductAccess[]
 
   @@map("users")
 }
@@ -220,10 +235,14 @@ model CheckoutOrder {
   clienteTelefone   String   @map("cliente_telefone")
   valor             Decimal  @db.Decimal(10, 2)
   status            String   @default("pending")
+  qrCode            String?  @map("qr_code") @db.Text
+  qrCodeImage       String?  @map("qr_code_image") @db.Text
+  gateway           String?  // 'asaas' | 'pagarme'
   createdAt         DateTime @default(now()) @map("created_at")
   updatedAt         DateTime @updatedAt @map("updated_at")
 
   checkout          CheckoutBuild @relation(fields: [checkoutId], references: [id], onDelete: Cascade)
+  purchases         Purchase[]
 
   @@map("checkout_orders")
 }
@@ -338,6 +357,8 @@ model Product {
   user                          User     @relation(fields: [userId], references: [userId], onDelete: Cascade)
   partners                      ProductPartner[]
   affiliates                    ProductAffiliate[]
+  purchases                     Purchase[]
+  productAccess                 ProductAccess[]
 
   @@map("products")
 }
@@ -416,4 +437,94 @@ model Integration {
   user            User     @relation(fields: [userId], references: [userId], onDelete: Cascade)
 
   @@map("integrations")
+}
+
+model VerificationCode {
+  id         String   @id @default(uuid())
+  userId     Int      @map("user_id")
+  code       String
+  type       String   // 'email' | 'phone' | 'password_reset' | 'security'
+  channel    String   // 'email' | 'whatsapp' | 'sms'
+  attempts   Int      @default(0)
+  expiresAt  DateTime @map("expires_at")
+  verifiedAt DateTime? @map("verified_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+  
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId, type])
+  @@index([code])
+  @@map("verification_codes")
+}
+
+model Session {
+  id           String   @id @default(uuid())
+  userId       Int      @map("user_id")
+  token        String   @unique
+  panel        String   // 'student' | 'producer'
+  lastAccessAt DateTime @default(now()) @map("last_access_at")
+  expiresAt    DateTime @map("expires_at")
+  createdAt    DateTime @default(now()) @map("created_at")
+  
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([token])
+  @@map("sessions")
+}
+
+model PendingRegistration {
+  id        String    @id @default(uuid())
+  email     String    @unique
+  phone     String?
+  source    String    // 'invite' | 'purchase' | 'direct'
+  sourceId  String?   @map("source_id")
+  createdAt DateTime  @default(now()) @map("created_at")
+  expiresAt DateTime  @map("expires_at")
+  
+  @@index([email])
+  @@map("pending_registrations")
+}
+
+model Purchase {
+  id             String   @id @default(uuid())
+  userId         Int      @map("user_id")
+  productId      Int      @map("product_id")
+  orderId        Int      @map("order_id")
+  amount         Decimal  @db.Decimal(10, 2)
+  paymentMethod  String   @map("payment_method") // 'pix', 'credit_card', etc
+  paymentGateway String   @map("payment_gateway") // 'asaas', 'pagarme'
+  status         String   @default("pending") // 'pending', 'completed', 'failed', 'refunded'
+  purchaseDate   DateTime @map("purchase_date")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product        Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  order          CheckoutOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productAccess  ProductAccess[]
+
+  @@index([userId])
+  @@index([productId])
+  @@index([orderId])
+  @@map("purchases")
+}
+
+model ProductAccess {
+  id          Int       @id @default(autoincrement())
+  userId      Int       @map("user_id")
+  productId   Int       @map("product_id")
+  purchaseId  String    @map("purchase_id")
+  grantedAt   DateTime  @default(now()) @map("granted_at")
+  expiresAt   DateTime? @map("expires_at") // null = acesso vitalício
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product     Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  purchase    Purchase  @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId]) // Previne duplicatas
+  @@index([userId])
+  @@index([productId])
+  @@map("product_access")
 }

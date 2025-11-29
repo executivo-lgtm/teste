@@ -2,7 +2,8 @@ import axios from 'axios'
 
 const api = axios.create({
   // baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3000/api',
-  baseURL: "https://api.plennahub.com/api",
+  // baseURL: "http://plennahub.com:3000/api",
+  baseURL: "http://localhost:3000/api",
   headers: {
     'Content-Type': 'application/json'
   },
@@ -119,4 +120,151 @@ export const validateCPF = (cpf) => {
   remainder = 11 - (sum % 11)
   if (remainder === 10 || remainder === 11) remainder = 0
   return remainder === parseInt(cpf.charAt(10))
+}
+
+// ============================================
+// CHECKOUT & PURCHASE API
+// ============================================
+
+export const checkoutApi = {
+  // Criar compra pública (sem autenticação)
+  createPurchase: (productId, checkoutData) => 
+    api.post(`/checkout/${productId}/purchase`, checkoutData),
+  
+  // Verificar status de pagamento
+  checkPaymentStatus: (orderId) => 
+    api.get(`/checkout/${orderId}/payment-status`),
+  
+  // Obter checkout público
+  getPublicCheckout: (checkoutId) => 
+    api.get(`/checkout/public/${checkoutId}`),
+}
+
+// ============================================
+// STUDENT API (Área do Aluno)
+// ============================================
+
+export const studentApi = {
+  // Listar produtos do aluno
+  getProducts: () => 
+    api.get('/student/products'),
+  
+  // Obter produto específico
+  getProduct: (productId) => 
+    api.get(`/student/products/${productId}`),
+  
+  // Obter conteúdo do produto
+  getProductContent: (productId) => 
+    api.get(`/student/products/${productId}/content`),
+}
+
+// ============================================
+// PRODUCER SALES API (Dashboard de Vendas)
+// ============================================
+
+export const producerSalesApi = {
+  // Listar vendas
+  getSales: (status = null) => {
+    const params = status ? { status } : {}
+    return api.get('/producer/sales', { params })
+  },
+  
+  // Obter detalhes de uma venda
+  getSaleDetails: (purchaseId) => 
+    api.get(`/producer/sales/${purchaseId}`),
+  
+  // Obter métricas de vendas
+  getSalesStats: () => 
+    api.get('/producer/sales/stats/overview'),
+}
+
+// ============================================
+// AUTH API (Login sem senha)
+// ============================================
+
+export const authApi = {
+  // Login normal
+  login: (credentials) => 
+    api.post('/auth/login', credentials),
+  
+  // Registro
+  register: (userData) => 
+    api.post('/auth/register', userData),
+  
+  // Verificar se conta tem senha
+  checkHasPassword: (email) => 
+    api.post('/auth/check-password', { email }),
+  
+  // Definir primeira senha
+  setFirstPassword: (userId, password) => 
+    api.post('/auth/set-first-password', { userId, password }),
+  
+  // Gerar magic link
+  generateMagicLink: (email) => 
+    api.post('/auth/generate-magic-link', { email }),
+  
+  // Login com magic link
+  loginWithMagicLink: (magicToken) => 
+    api.post('/auth/login-magic-link', { magicToken }),
+}
+
+
+// ============================================
+// DASHBOARD API
+// ============================================
+
+export const dashboardApi = {
+  // Obter métricas do dashboard
+  getMetrics: () => 
+    api.get('/dashboard/metrics'),
+  
+  // Obter vendas recentes
+  getRecentSales: (limit = 5) => 
+    api.get(`/dashboard/recent-sales?limit=${limit}`),
+  
+  // Obter produtos mais vendidos
+  getTopProducts: (limit = 3) => 
+    api.get(`/dashboard/top-products?limit=${limit}`),
+  
+  // Obter dados do gráfico de vendas
+  getSalesChart: (period = 'month') => 
+    api.get(`/dashboard/sales-chart?period=${period}`),
+}
+
+// ============================================
+// FINANCIAL API
+// ============================================
+
+export const financialApi = {
+  // Obter saldo
+  getBalance: () => 
+    api.get('/financial/balance'),
+  
+  // Listar transações
+  getTransactions: (filters = {}) => {
+    const params = new URLSearchParams()
+    if (filters.type) params.append('type', filters.type)
+    if (filters.status) params.append('status', filters.status)
+    if (filters.startDate) params.append('startDate', filters.startDate)
+    if (filters.endDate) params.append('endDate', filters.endDate)
+    return api.get(`/financial/transactions?${params.toString()}`)
+  },
+  
+  // Solicitar saque
+  requestWithdrawal: (data) => 
+    api.post('/financial/withdrawals', data),
+  
+  // Listar saques
+  getWithdrawals: () => 
+    api.get('/financial/withdrawals'),
+}
+
+// ============================================
+// OFFERS API (Métodos de Pagamento)
+// ============================================
+
+export const offersApi = {
+  // Obter métodos de pagamento de uma oferta (público)
+  getPaymentMethods: (offerId) => 
+    api.get(`/offers/${offerId}/payment-methods`),
 }

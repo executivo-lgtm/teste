@@ -20,6 +20,6 @@ import { PagarmeWebhookController } from './pagarme-webhook.controller';
     AsaasService,
     PagarmeService,
   ],
-  exports: [AdquirentesService],
+  exports: [AdquirentesService, AsaasService, PagarmeService],
 })
 export class AdquirentesModule {}

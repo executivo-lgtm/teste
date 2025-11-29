@@ -10,6 +10,11 @@ import { WithdrawalsModule } from './withdrawals/withdrawals.module';
 import { TransactionsModule } from './transactions/transactions.module';
 import { AdquirentesModule } from './adquirentes/adquirentes.module';
 import { ProductsModule } from './products/products.module';
+import { DashboardModule } from './dashboard/dashboard.module';
+import { FinancialModule } from './financial/financial.module';
+import { StudentModule } from './student/student.module';
+import { WebhookModule } from './webhook/webhook.module';
+import { ProducerModule } from './producer/producer.module';
 // import { TestModule } from './test/test.module';
 
 @Module({
@@ -28,6 +33,11 @@ import { ProductsModule } from './products/products.module';
     TransactionsModule,
     AdquirentesModule,
     ProductsModule,
+    DashboardModule,
+    FinancialModule,
+    StudentModule,
+    WebhookModule,
+    ProducerModule,
     // TestModule,
   ],
 })

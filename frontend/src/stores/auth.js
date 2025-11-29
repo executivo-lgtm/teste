@@ -105,6 +105,56 @@ export const useAuthStore = defineStore('auth', {
       this.initialized = true
     },
 
+    async checkHasPassword(email) {
+      try {
+        const { data } = await api.post('/auth/check-password', { email })
+        return data
+      } catch (error) {
+        throw error
+      }
+    },
+
+    async setFirstPassword(userId, password) {
+      this.loading = true
+      try {
+        const { data } = await api.post('/auth/set-first-password', { userId, password })
+        this.token = data.token
+        this.user = data.user
+        localStorage.setItem('token', this.token)
+        api.defaults.headers.common['Authorization'] = `Bearer ${this.token}`
+        return data
+      } catch (error) {
+        throw error
+      } finally {
+        this.loading = false
+      }
+    },
+
+    async generateMagicLink(email) {
+      try {
+        const { data } = await api.post('/auth/generate-magic-link', { email })
+        return data
+      } catch (error) {
+        throw error
+      }
+    },
+
+    async loginWithMagicLink(magicToken) {
+      this.loading = true
+      try {
+        const { data } = await api.post('/auth/login-magic-link', { magicToken })
+        this.token = data.token
+        this.user = data.user
+        localStorage.setItem('token', this.token)
+        api.defaults.headers.common['Authorization'] = `Bearer ${this.token}`
+        return data
+      } catch (error) {
+        throw error
+      } finally {
+        this.loading = false
+      }
+    },
+
     logout() {
       this.user = null
       this.token = null
