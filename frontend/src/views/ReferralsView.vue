@@ -158,6 +158,7 @@ import {
   ChartBarIcon, 
   UserGroupIcon 
 } from '@heroicons/vue/24/outline'
+import api from '@/services/api'
 
 const referrals = ref([])
 const referralLink = ref('')
@@ -183,14 +184,8 @@ const formatDate = (date) => {
 const loadReferrals = async () => {
   try {
     loading.value = true
-    const token = localStorage.getItem('token')
-    const response = await fetch('http://localhost:3000/api/users/profile', {
-      headers: { 'Authorization': `Bearer ${token}` }
-    })
-    
-    if (!response.ok) throw new Error('Erro ao carregar dados')
-    
-    const user = await response.json()
+    const response = await api.get('/users/profile')
+    const user = response.data
     
     console.log('User data:', user)
     
@@ -200,49 +195,42 @@ const loadReferrals = async () => {
       console.log('Link de referência gerado:', referralLink.value)
       
       // Busca indicados
-      const indicadosRes = await fetch('http://localhost:3000/api/users/indicados', {
-        headers: { 'Authorization': `Bearer ${token}` }
-      })
+      const indicadosRes = await api.get('/users/indicados')
+      const indicados = indicadosRes.data
       
-      if (indicadosRes.ok) {
-        const indicados = await indicadosRes.json()
-        
-        console.log('Indicados:', indicados)
-        
-        // Busca dados de referral para estatísticas
-        const referralRes = await fetch('http://localhost:3000/api/users/referral-stats', {
-          headers: { 'Authorization': `Bearer ${token}` }
-        })
-        
-        let referralSales = []
-        let totalEarnings = 0
-        
-        if (referralRes.ok) {
-          const referralData = await referralRes.json()
-          referralSales = referralData.sales || []
-          totalEarnings = referralData.totalEarnings || 0
-        }
-        
-        // Transforma dados para exibição na tabela
-        referrals.value = referralSales.length > 0 
-          ? referralSales 
-          : indicados.map(ind => ({
-              id: ind.id,
-              date: ind.createdAt,
-              producer: {
-                name: ind.name,
-                email: ind.email
-              },
-              origin: 'Cadastro',
-              saleValue: 0,
-              commission: 0
-            }))
-        
-        stats.value = {
-          totalReferrals: indicados.length,
-          totalEarnings: totalEarnings,
-          activeReferrals: indicados.filter(i => i.status).length
-        }
+      console.log('Indicados:', indicados)
+      
+      // Busca dados de referral para estatísticas
+      let referralSales = []
+      let totalEarnings = 0
+      
+      try {
+        const referralRes = await api.get('/users/referral-stats')
+        referralSales = referralRes.data.sales || []
+        totalEarnings = referralRes.data.totalEarnings || 0
+      } catch (error) {
+        console.warn('Erro ao carregar stats de referral:', error)
+      }
+      
+      // Transforma dados para exibição na tabela
+      referrals.value = referralSales.length > 0 
+        ? referralSales 
+        : indicados.map(ind => ({
+            id: ind.id,
+            date: ind.createdAt,
+            producer: {
+              name: ind.name,
+              email: ind.email
+            },
+            origin: 'Cadastro',
+            saleValue: 0,
+            commission: 0
+          }))
+      
+      stats.value = {
+        totalReferrals: indicados.length,
+        totalEarnings: totalEarnings,
+        activeReferrals: indicados.filter(i => i.status).length
       }
     } else {
       console.error('Usuário não tem codeRef:', user)

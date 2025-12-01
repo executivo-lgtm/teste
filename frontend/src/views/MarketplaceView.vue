@@ -114,6 +114,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
+import api from '@/services/api'
 
 const router = useRouter()
 const products = ref([])
@@ -149,16 +150,8 @@ const filteredProducts = computed(() => {
 const loadProducts = async () => {
   try {
     loading.value = true
-    const token = localStorage.getItem('token')
-    const response = await fetch('http://localhost:3000/api/products/marketplace', {
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
-    })
-
-    if (!response.ok) throw new Error('Erro ao carregar produtos')
-
-    products.value = await response.json()
+    const response = await api.get('/products/marketplace')
+    products.value = response.data
   } catch (error) {
     console.error('Erro:', error)
     alert('Erro ao carregar produtos do marketplace')

@@ -292,6 +292,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import api from '@/services/api'
 
 const props = defineProps({
   buyerId: {
@@ -311,16 +312,8 @@ const magicLink = ref(null)
 const loadBuyerDetails = async () => {
   try {
     loading.value = true
-    const token = localStorage.getItem('token')
-    const response = await fetch(`http://localhost:3000/api/buyers/${props.buyerId}`, {
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
-    })
-
-    if (!response.ok) throw new Error('Erro ao carregar detalhes')
-
-    buyer.value = await response.json()
+    const response = await api.get(`/buyers/${props.buyerId}`)
+    buyer.value = response.data
   } catch (error) {
     console.error('Erro:', error)
     alert('Erro ao carregar detalhes do comprador')
@@ -331,16 +324,7 @@ const loadBuyerDetails = async () => {
 
 const toggleStatus = async () => {
   try {
-    const token = localStorage.getItem('token')
-    const response = await fetch(`http://localhost:3000/api/buyers/${props.buyerId}/toggle-status`, {
-      method: 'PUT',
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
-    })
-
-    if (!response.ok) throw new Error('Erro ao alterar status')
-
+    await api.put(`/buyers/${props.buyerId}/toggle-status`)
     buyer.value.status = !buyer.value.status
     emit('updated')
   } catch (error) {
@@ -356,18 +340,9 @@ const setPassword = async () => {
   }
 
   try {
-    const token = localStorage.getItem('token')
-    const response = await fetch(`http://localhost:3000/api/buyers/${props.buyerId}/set-password`, {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ password: newPassword.value })
+    await api.post(`/buyers/${props.buyerId}/set-password`, {
+      password: newPassword.value
     })
-
-    if (!response.ok) throw new Error('Erro ao definir senha')
-
     buyer.value.hasPassword = true
     showPasswordModal.value = false
     newPassword.value = ''
@@ -381,18 +356,8 @@ const setPassword = async () => {
 
 const generateMagicLink = async () => {
   try {
-    const token = localStorage.getItem('token')
-    const response = await fetch(`http://localhost:3000/api/buyers/${props.buyerId}/magic-link`, {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
-    })
-
-    if (!response.ok) throw new Error('Erro ao gerar magic link')
-
-    const data = await response.json()
-    magicLink.value = data.magicLink
+    const response = await api.post(`/buyers/${props.buyerId}/magic-link`)
+    magicLink.value = response.data.magicLink
   } catch (error) {
     console.error('Erro:', error)
     alert('Erro ao gerar magic link')
@@ -408,16 +373,7 @@ const revokeAccess = async (productId) => {
   if (!confirm('Tem certeza que deseja revogar o acesso a este produto?')) return
 
   try {
-    const token = localStorage.getItem('token')
-    const response = await fetch(`http://localhost:3000/api/buyers/${props.buyerId}/products/${productId}/access`, {
-      method: 'DELETE',
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
-    })
-
-    if (!response.ok) throw new Error('Erro ao revogar acesso')
-
+    await api.delete(`/buyers/${props.buyerId}/products/${productId}/access`)
     await loadBuyerDetails()
     emit('updated')
     alert('Acesso revogado com sucesso!')

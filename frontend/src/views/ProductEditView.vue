@@ -244,6 +244,7 @@
 <script setup>
 import { ref, reactive, onMounted, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
+import api from '@/services/api'
 
 const router = useRouter()
 const route = useRoute()
@@ -272,16 +273,8 @@ const loadProduct = async () => {
 
   try {
     loading.value = true
-    const token = localStorage.getItem('token')
-    const response = await fetch(`http://localhost:3000/api/products/${route.params.id}`, {
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
-    })
-
-    if (!response.ok) throw new Error('Erro ao carregar produto')
-
-    const product = await response.json()
+    const response = await api.get(`/products/${route.params.id}`)
+    const product = response.data
     
     // Preenche o formulário
     Object.assign(form, {
@@ -309,24 +302,12 @@ const loadProduct = async () => {
 const handleSubmit = async () => {
   try {
     saving.value = true
-    const token = localStorage.getItem('token')
     
-    const url = isEditing.value 
-      ? `http://localhost:3000/api/products/${route.params.id}`
-      : 'http://localhost:3000/api/products'
-    
-    const method = isEditing.value ? 'PUT' : 'POST'
-
-    const response = await fetch(url, {
-      method,
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(form)
-    })
-
-    if (!response.ok) throw new Error('Erro ao salvar produto')
+    if (isEditing.value) {
+      await api.put(`/products/${route.params.id}`, form)
+    } else {
+      await api.post('/products', form)
+    }
 
     alert(isEditing.value ? 'Produto atualizado com sucesso!' : 'Produto criado com sucesso!')
     router.push('/products')

@@ -145,6 +145,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import BuyerDetailsModal from '../components/BuyerDetailsModal.vue'
+import api from '@/services/api'
 
 const router = useRouter()
 const buyers = ref([])
@@ -154,26 +155,13 @@ const selectedBuyerId = ref(null)
 const loadBuyers = async () => {
   try {
     loading.value = true
-    const token = localStorage.getItem('token')
     console.log('🔍 Carregando compradores...')
     
-    const response = await fetch('http://localhost:3000/api/buyers', {
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
-    })
+    const response = await api.get('/buyers')
 
     console.log('📡 Response status:', response.status)
-
-    if (!response.ok) {
-      const errorText = await response.text()
-      console.error('❌ Erro na resposta:', errorText)
-      throw new Error('Erro ao carregar compradores')
-    }
-
-    const data = await response.json()
-    console.log('✅ Compradores recebidos:', data)
-    buyers.value = data
+    console.log('✅ Compradores recebidos:', response.data)
+    buyers.value = response.data
   } catch (error) {
     console.error('❌ Erro:', error)
     alert('Erro ao carregar compradores: ' + error.message)
