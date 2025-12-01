@@ -65,7 +65,7 @@ export const formatCurrency = (value) => {
   return new Intl.NumberFormat('pt-BR', {
     style: 'currency',
     currency: 'BRL'
-  }).format(value / 100)
+  }).format(value)
 }
 
 export const formatDate = (date) => {
@@ -138,6 +138,10 @@ export const checkoutApi = {
   // Obter checkout público
   getPublicCheckout: (checkoutId) => 
     api.get(`/checkout/public/${checkoutId}`),
+  
+  // Buscar dados salvos do usuário (requer autenticação)
+  getUserSavedData: () => 
+    api.get('/checkout/user/saved-data'),
 }
 
 // ============================================

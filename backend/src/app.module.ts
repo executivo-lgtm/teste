@@ -12,6 +12,7 @@ import { AdquirentesModule } from './adquirentes/adquirentes.module';
 import { ProductsModule } from './products/products.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { FinancialModule } from './financial/financial.module';
+import { ReportsModule } from './reports/reports.module';
 import { StudentModule } from './student/student.module';
 import { WebhookModule } from './webhook/webhook.module';
 import { ProducerModule } from './producer/producer.module';
@@ -35,6 +36,7 @@ import { ProducerModule } from './producer/producer.module';
     ProductsModule,
     DashboardModule,
     FinancialModule,
+    ReportsModule,
     StudentModule,
     WebhookModule,
     ProducerModule,

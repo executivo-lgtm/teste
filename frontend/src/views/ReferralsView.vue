@@ -7,14 +7,18 @@
           <h1 class="text-3xl font-bold text-slate-900 dark:text-white">Quem Indica</h1>
           <p class="text-slate-600 dark:text-slate-400 mt-1">Programa de indicação de novos produtores para a Plenna</p>
         </div>
-        <button v-if="!referralLink" @click="showGenerateModal = true" class="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white px-6 py-3 rounded-xl font-medium transition-all duration-200 shadow-lg hover:shadow-xl">
-          <ShareIcon class="w-5 h-5 inline mr-2" />
-          Indicar Agora
-        </button>
+      </div>
+
+      <!-- Loading -->
+      <div v-if="loading" class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-8 mb-8">
+        <div class="animate-pulse space-y-4">
+          <div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-3/4"></div>
+          <div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-1/2"></div>
+        </div>
       </div>
 
       <!-- Referral Link Card -->
-      <div v-if="referralLink" class="bg-gradient-to-r from-purple-600 to-purple-700 rounded-2xl shadow-lg p-6 mb-8 text-white">
+      <div v-else-if="referralLink" class="bg-gradient-to-r from-purple-600 to-purple-700 rounded-2xl shadow-lg p-6 mb-8 text-white">
         <div class="flex items-center justify-between">
           <div class="flex-1">
             <h3 class="text-xl font-semibold mb-2">Seu Link de Indicação</h3>
@@ -89,10 +93,7 @@
         <div v-if="referrals.length === 0" class="p-8 text-center">
           <UserGroupIcon class="w-12 h-12 text-slate-400 mx-auto mb-4" />
           <h3 class="text-lg font-medium text-slate-900 dark:text-white mb-2">Nenhuma indicação encontrada</h3>
-          <p class="text-slate-600 dark:text-slate-400 mb-4">Comece a indicar produtores e ganhe comissões</p>
-          <button v-if="!referralLink" @click="showGenerateModal = true" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg font-medium transition-colors">
-            Gerar Link de Indicação
-          </button>
+          <p class="text-slate-600 dark:text-slate-400 mb-4">Compartilhe seu link acima e comece a indicar produtores</p>
         </div>
 
         <div v-else class="overflow-x-auto">
@@ -143,42 +144,7 @@
         </div>
       </div>
 
-      <!-- Generate Link Modal -->
-      <BaseModal v-model="showGenerateModal" title="Gerar Link de Indicação" size="md">
-        <div class="space-y-6">
-          <div class="text-center">
-            <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-              <ShareIcon class="w-8 h-8 text-purple-600" />
-            </div>
-            <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-2">Programa Quem Indica</h3>
-            <p class="text-slate-600 dark:text-slate-400">Ao gerar seu link, você poderá indicar novos produtores e ganhar comissões vitalícias sobre suas vendas.</p>
-          </div>
-          
-          <div class="bg-slate-50 dark:bg-slate-800/50 rounded-lg p-4">
-            <h4 class="font-medium text-slate-900 dark:text-white mb-2">Como funciona:</h4>
-            <ul class="text-sm text-slate-600 dark:text-slate-400 space-y-1">
-              <li>• Compartilhe seu link único</li>
-              <li>• Novos produtores se cadastram através dele</li>
-              <li>• Você ganha comissão sobre todas as vendas deles</li>
-              <li>• Comissões são pagas automaticamente</li>
-            </ul>
-          </div>
-          
-          <div class="flex items-center">
-            <input v-model="acceptTerms" type="checkbox" required class="w-4 h-4 text-purple-600 bg-slate-100 border-slate-300 rounded focus:ring-purple-500 dark:focus:ring-purple-600 dark:ring-offset-slate-800 focus:ring-2 dark:bg-slate-700 dark:border-slate-600" />
-            <label class="ml-2 text-sm text-slate-700 dark:text-slate-300">Entendi as regras e aceito participar do programa</label>
-          </div>
-          
-          <div class="flex justify-end space-x-4">
-            <button @click="showGenerateModal = false" class="px-4 py-2 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 font-medium transition-colors">
-              Cancelar
-            </button>
-            <button @click="generateReferralLink" :disabled="!acceptTerms" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white rounded-lg font-medium transition-colors">
-              Gerar Meu Link
-            </button>
-          </div>
-        </div>
-      </BaseModal>
+
     </div>
   </div>
 </template>
@@ -192,13 +158,10 @@ import {
   ChartBarIcon, 
   UserGroupIcon 
 } from '@heroicons/vue/24/outline'
-import BaseModal from '@/components/BaseModal.vue'
-import api from '@/services/api'
 
 const referrals = ref([])
 const referralLink = ref('')
-const showGenerateModal = ref(false)
-const acceptTerms = ref(false)
+const loading = ref(true)
 
 const stats = ref({
   totalReferrals: 0,
@@ -219,33 +182,88 @@ const formatDate = (date) => {
 
 const loadReferrals = async () => {
   try {
-    const response = await api.get('/referrals')
-    referrals.value = response.data.referrals
-    referralLink.value = response.data.referralLink
-    stats.value = response.data.stats
+    loading.value = true
+    const token = localStorage.getItem('token')
+    const response = await fetch('http://localhost:3000/api/users/profile', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    })
+    
+    if (!response.ok) throw new Error('Erro ao carregar dados')
+    
+    const user = await response.json()
+    
+    console.log('User data:', user)
+    
+    // Se o usuário tem código de referência, monta o link
+    if (user.codeRef) {
+      referralLink.value = `${window.location.origin}/register/${user.codeRef}`
+      console.log('Link de referência gerado:', referralLink.value)
+      
+      // Busca indicados
+      const indicadosRes = await fetch('http://localhost:3000/api/users/indicados', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      })
+      
+      if (indicadosRes.ok) {
+        const indicados = await indicadosRes.json()
+        
+        console.log('Indicados:', indicados)
+        
+        // Busca dados de referral para estatísticas
+        const referralRes = await fetch('http://localhost:3000/api/users/referral-stats', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        })
+        
+        let referralSales = []
+        let totalEarnings = 0
+        
+        if (referralRes.ok) {
+          const referralData = await referralRes.json()
+          referralSales = referralData.sales || []
+          totalEarnings = referralData.totalEarnings || 0
+        }
+        
+        // Transforma dados para exibição na tabela
+        referrals.value = referralSales.length > 0 
+          ? referralSales 
+          : indicados.map(ind => ({
+              id: ind.id,
+              date: ind.createdAt,
+              producer: {
+                name: ind.name,
+                email: ind.email
+              },
+              origin: 'Cadastro',
+              saleValue: 0,
+              commission: 0
+            }))
+        
+        stats.value = {
+          totalReferrals: indicados.length,
+          totalEarnings: totalEarnings,
+          activeReferrals: indicados.filter(i => i.status).length
+        }
+      }
+    } else {
+      console.error('Usuário não tem codeRef:', user)
+      alert('Erro: Código de referência não encontrado. Faça logout e login novamente.')
+    }
   } catch (error) {
     console.error('Erro ao carregar indicações:', error)
+  } finally {
+    loading.value = false
   }
 }
 
-const generateReferralLink = async () => {
-  try {
-    const response = await api.post('/referrals/generate')
-    referralLink.value = response.data.link
-    showGenerateModal.value = false
-    acceptTerms.value = false
-    loadReferrals()
-  } catch (error) {
-    console.error('Erro ao gerar link:', error)
-  }
-}
+
 
 const copyLink = async () => {
   try {
     await navigator.clipboard.writeText(referralLink.value)
-    // Show success toast
+    alert('Link copiado para a área de transferência!')
   } catch (error) {
     console.error('Erro ao copiar link:', error)
+    alert('Erro ao copiar link')
   }
 }
 

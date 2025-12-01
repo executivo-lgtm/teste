@@ -1,5 +1,6 @@
 <template>
-  <div class="container mx-auto px-4 py-8">
+  <div class="min-h-screen bg-slate-50 dark:bg-slate-900 md:ml-64">
+    <div class="container mx-auto px-4 py-8">
     <!-- Header -->
     <div class="mb-8 flex items-center justify-between">
       <div>

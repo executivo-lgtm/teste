@@ -5,6 +5,13 @@
       <div class="text-center">
         <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Criar sua conta</h2>
         <p class="text-gray-600 dark:text-gray-400">Comece a usar gratuitamente</p>
+        
+        <!-- Indicador de Referência -->
+        <div v-if="referralCode" class="mt-4 p-3 bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-lg">
+          <p class="text-sm text-purple-800 dark:text-purple-200">
+            🎉 Você foi indicado! Código: <span class="font-mono font-semibold">{{ referralCode }}</span>
+          </p>
+        </div>
       </div>
 
       <!-- Form -->
@@ -165,7 +172,7 @@
 
 <script>
 import { ref, computed } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'
 import { handleApiError, maskCPF, maskPhone, validateEmail, validateCPF } from '../../services/api'
 import { useToast } from '../../components/Toast.vue'
@@ -179,8 +186,12 @@ export default {
   },
   setup() {
     const router = useRouter()
+    const route = useRoute()
     const authStore = useAuthStore()
     const { success, error: showError } = useToast()
+    
+    // Captura código de referência da URL
+    const referralCode = ref(route.params.referralCode || '')
     
     const form = ref({
       name: '',
@@ -189,7 +200,8 @@ export default {
       cpfCnpj: '',
       password: '',
       confirmPassword: '',
-      acceptTerms: false
+      acceptTerms: false,
+      referralCode: referralCode.value
     })
     
     const loading = ref(false)
@@ -225,12 +237,19 @@ export default {
           email: form.value.email,
           telefone: form.value.telefone,
           cpfCnpj: form.value.cpfCnpj,
-          password: form.value.password
+          password: form.value.password,
+          referralCode: form.value.referralCode || undefined
         }
         
         console.log('Sending register data:', registerData)
         await authStore.register(registerData)
-        success('Conta criada!', 'Bem-vindo à Plenna')
+        
+        if (form.value.referralCode) {
+          success('Conta criada!', 'Você foi indicado com sucesso!')
+        } else {
+          success('Conta criada!', 'Bem-vindo à Plenna')
+        }
+        
         router.push('/dashboard')
       } catch (err) {
         console.error('Register error:', err)
@@ -251,7 +270,8 @@ export default {
       handleRegister,
       validateEmail,
       maskPhone,
-      maskCPF
+      maskCPF,
+      referralCode
     }
   }
 }

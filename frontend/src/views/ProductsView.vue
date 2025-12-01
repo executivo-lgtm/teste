@@ -34,6 +34,25 @@
               <div class="text-2xl font-bold text-purple-600">R$ {{ formatCurrency(product.price) }}</div>
               <StatusBadge :status="product.status" />
             </div>
+
+            <!-- Link do Produto -->
+            <div class="mb-4 p-3 bg-slate-50 dark:bg-slate-900 rounded-lg">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex-1 min-w-0">
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mb-1">Link do produto:</p>
+                  <p class="text-xs text-slate-700 dark:text-slate-300 truncate font-mono">
+                    {{ getProductUrl(product) }}
+                  </p>
+                </div>
+                <button 
+                  @click="copyProductLink(product)" 
+                  class="flex-shrink-0 p-2 text-purple-600 hover:text-purple-700 dark:text-purple-400 dark:hover:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg transition-colors"
+                  title="Copiar link"
+                >
+                  <ShareIcon class="w-5 h-5" />
+                </button>
+              </div>
+            </div>
             
             <div class="flex space-x-2">
               <button @click="editProduct(product)" class="flex-1 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 px-4 py-2 rounded-lg font-medium transition-colors">
@@ -41,7 +60,7 @@
               </button>
               <button @click="viewProduct(product)" class="flex-1 bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg font-medium transition-colors">
                 <EyeIcon class="w-4 h-4 inline mr-1" />
-                Visualizar
+                Ver
               </button>
             </div>
           </div>
@@ -71,7 +90,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { PlusIcon, CubeIcon, EyeIcon } from '@heroicons/vue/24/outline'
+import { PlusIcon, CubeIcon, EyeIcon, ShareIcon } from '@heroicons/vue/24/outline'
 import BaseModal from '@/components/BaseModal.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
 import ProductForm from '@/components/ProductForm.vue'
@@ -121,6 +140,24 @@ const viewProduct = (product) => {
   const { user } = authStore
   const productUrl = `${window.location.origin}/product/${user?.userId}/${product.id}`
   window.open(productUrl, '_blank')
+}
+
+const getProductUrl = (product) => {
+  const { user } = authStore
+  return `${window.location.origin}/product/${user?.userId}/${product.id}`
+}
+
+const copyProductLink = async (product) => {
+  try {
+    const url = getProductUrl(product)
+    await navigator.clipboard.writeText(url)
+    
+    // Feedback visual
+    alert('Link copiado para a área de transferência!')
+  } catch (error) {
+    console.error('Erro ao copiar link:', error)
+    alert('Erro ao copiar link. Tente novamente.')
+  }
 }
 
 onMounted(() => {

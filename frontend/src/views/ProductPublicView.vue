@@ -53,7 +53,10 @@
                   <p class="text-slate-600 dark:text-slate-400">Pagamento único</p>
                 </div>
 
-                <button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 px-6 rounded-lg font-semibold text-lg transition-colors mb-4">
+                <button 
+                  @click="openCheckout"
+                  class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 px-6 rounded-lg font-semibold text-lg transition-colors mb-4"
+                >
                   Comprar Agora
                 </button>
 
@@ -82,19 +85,65 @@
         <p class="text-slate-600 dark:text-slate-400">O produto que você está procurando não existe ou foi removido.</p>
       </div>
     </div>
+
+    <!-- Checkout Modal -->
+    <CheckoutModal
+      :show="showCheckoutModal"
+      :product="product"
+      @close="showCheckoutModal = false"
+      @success="handleCheckoutSuccess"
+    />
+
+    <!-- PIX Payment Modal -->
+    <PixPaymentModal
+      :show="showPixModal"
+      :pix-data="pixData"
+      :order-id="orderId"
+      :error="pixError"
+      @close="showPixModal = false"
+      @payment-confirmed="handlePaymentConfirmed"
+    />
+
+    <!-- Success Toast -->
+    <Teleport to="body">
+      <div v-if="showSuccessToast" class="fixed top-4 right-4 z-50">
+        <div class="flex items-center p-4 rounded-xl shadow-lg backdrop-blur-sm border bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800 text-green-800 dark:text-green-200">
+          <CheckCircleIcon class="w-5 h-5 mr-3" />
+          <div class="flex-1">
+            <p class="font-medium">Pagamento confirmado!</p>
+            <p class="text-sm opacity-90">Acesso liberado ao produto.</p>
+          </div>
+          <button @click="showSuccessToast = false" class="ml-3 opacity-70 hover:opacity-100">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </Teleport>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, Teleport } from 'vue'
 import { useRoute } from 'vue-router'
 import { CheckCircleIcon } from '@heroicons/vue/24/outline'
-import api from '@/services/api'
+import api, { checkoutApi, handleApiError } from '@/services/api'
+import CheckoutModal from '@/components/CheckoutModal.vue'
+import PixPaymentModal from '@/components/PixPaymentModal.vue'
 
 const route = useRoute()
 const product = ref(null)
 const seller = ref(null)
 const loading = ref(true)
+
+// Checkout state
+const showCheckoutModal = ref(false)
+const showPixModal = ref(false)
+const showSuccessToast = ref(false)
+const pixData = ref(null)
+const orderId = ref(null)
+const pixError = ref('')
 
 const formatCurrency = (value) => {
   return new Intl.NumberFormat('pt-BR', {
@@ -114,6 +163,45 @@ const loadProduct = async () => {
   } finally {
     loading.value = false
   }
+}
+
+const openCheckout = () => {
+  showCheckoutModal.value = true
+}
+
+const handleCheckoutSuccess = async (checkoutData) => {
+  try {
+    // Fechar modal de checkout
+    showCheckoutModal.value = false
+
+    // Adicionar productId aos dados
+    const purchaseData = {
+      ...checkoutData,
+      productId: product.value.id
+    }
+
+    // Criar compra e gerar PIX
+    const response = await checkoutApi.createPurchase(product.value.id, purchaseData)
+
+    // Armazenar dados do PIX
+    pixData.value = response.data.pixPayment
+    orderId.value = response.data.orderId
+    pixError.value = ''
+
+    // Abrir modal de PIX
+    showPixModal.value = true
+  } catch (error) {
+    console.error('Erro ao processar compra:', error)
+    pixError.value = handleApiError(error)
+    showPixModal.value = true
+  }
+}
+
+const handlePaymentConfirmed = () => {
+  showSuccessToast.value = true
+  setTimeout(() => {
+    showSuccessToast.value = false
+  }, 5000)
 }
 
 onMounted(() => {

@@ -28,4 +28,16 @@ export class UsersController {
   updateProfile(@CurrentUser() user: any, @Body() data: any) {
     return this.usersService.updateProfile(user.userId, data);
   }
+
+  @Get('indicados')
+  @ApiOperation({ summary: 'Listar usuários indicados' })
+  getIndicados(@CurrentUser() user: any) {
+    return this.usersService.getIndicados(user.userId);
+  }
+
+  @Get('referral-stats')
+  @ApiOperation({ summary: 'Obter estatísticas de referral' })
+  getReferralStats(@CurrentUser() user: any) {
+    return this.usersService.getReferralStats(user.userId);
+  }
 }

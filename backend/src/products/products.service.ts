@@ -54,4 +54,68 @@ export class ProductsService {
 
     return { product, seller };
   }
+
+  async getMarketplace(currentUserId: number) {
+    // Busca todos os produtos ativos, exceto os que o usuário já comprou
+    const products = await this.prisma.product.findMany({
+      where: {
+        status: 'active',
+        // Exclui produtos que o usuário já tem acesso
+        NOT: {
+          productAccess: {
+            some: {
+              userId: currentUserId,
+            },
+          },
+        },
+      },
+      select: {
+        id: true,
+        userId: true,
+        name: true,
+        description: true,
+        category: true,
+        price: true,
+        image: true,
+        salesUrl: true,
+        createdAt: true,
+        user: {
+          select: {
+            name: true,
+            email: true,
+          },
+        },
+      },
+      orderBy: {
+        createdAt: 'desc',
+      },
+    });
+
+    // Converte Decimal para número
+    return products.map((product) => ({
+      ...product,
+      price: Number(product.price),
+    }));
+  }
+
+  async update(id: number, updateProductDto: any, userId: string) {
+    // Verifica se o produto pertence ao usuário
+    const product = await this.prisma.product.findFirst({
+      where: { id, userId },
+    });
+
+    if (!product) {
+      throw new Error('Produto não encontrado ou você não tem permissão para editá-lo');
+    }
+
+    return this.prisma.product.update({
+      where: { id },
+      data: {
+        ...updateProductDto,
+        price: parseFloat(updateProductDto.price),
+        affiliateCommission: parseFloat(updateProductDto.affiliateCommission || 0),
+        affiliateRecurringCommission: parseFloat(updateProductDto.affiliateRecurringCommission || 0),
+      },
+    });
+  }
 }

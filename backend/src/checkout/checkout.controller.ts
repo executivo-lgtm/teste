@@ -100,18 +100,18 @@ export class CheckoutController {
       clienteEmail: string;
       clienteCpf: string;
       clienteTelefone: string;
+      valor?: number;
       gateway?: string;
     },
   ) {
-    // Por enquanto, usar o método existente
-    // TODO: Implementar createPurchaseWithMethod quando PaymentMethodsService estiver pronto
+    // Criar compra com valor enviado ou será calculado pelo service
     const result = await this.purchaseService.createPurchase({
       clienteNome: purchaseData.clienteNome,
       clienteEmail: purchaseData.clienteEmail,
       clienteCpf: purchaseData.clienteCpf,
       clienteTelefone: purchaseData.clienteTelefone,
       productId: parseInt(id),
-      valor: 0, // Será calculado pelo service
+      valor: purchaseData.valor || 0,
     });
 
     const gateway = (purchaseData.gateway || 'asaas') as 'asaas' | 'pagarme';
@@ -136,6 +136,17 @@ export class CheckoutController {
   @ApiOperation({ summary: 'Verificar status de pagamento' })
   async checkPaymentStatus(@Param('id') orderId: string) {
     return this.purchaseService.checkOrderPaymentStatus(parseInt(orderId));
+  }
+
+  /**
+   * Buscar dados salvos do usuário para preencher checkout
+   */
+  @UseGuards(JwtAuthGuard)
+  @Get('user/saved-data')
+  @ApiOperation({ summary: 'Buscar dados salvos do usuário' })
+  @ApiBearerAuth()
+  async getSavedUserData(@CurrentUser() user: any) {
+    return this.purchaseService.getUserSavedData(user.id);
   }
 }
 

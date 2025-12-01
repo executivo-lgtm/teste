@@ -11,10 +11,39 @@ export class AuthService {
     private jwt: JwtService,
   ) {}
 
-  async register(dto: RegisterDto) {
+  async register(dto: RegisterDto, referralCode?: string) {
     const hashedPassword = await bcrypt.hash(dto.password, 10);
     const userId = `USR${Date.now()}`;
     const clienteId = `CLI${Date.now()}`;
+    
+    // Gera código de referência único para o novo usuário
+    const codeRef = `REF${Date.now()}${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
+
+    // Verifica se há código de indicação válido
+    let indicadorRef = null;
+    if (referralCode) {
+      const indicador = await this.prisma.user.findUnique({
+        where: { codeRef: referralCode },
+      });
+      
+      if (indicador) {
+        indicadorRef = referralCode;
+        
+        // Atualiza contador de indicações do indicador
+        await this.prisma.referral.upsert({
+          where: { userId: indicador.userId },
+          create: {
+            userId: indicador.userId,
+            referralLink: referralCode,
+            totalReferrals: 1,
+            totalEarnings: 0,
+          },
+          update: {
+            totalReferrals: { increment: 1 },
+          },
+        });
+      }
+    }
 
     const user = await this.prisma.user.create({
       data: {
@@ -25,6 +54,23 @@ export class AuthService {
         clienteId,
         telefone: dto.telefone,
         cpfCnpj: dto.cpfCnpj,
+        hasPassword: true,
+        purchaseOrigin: indicadorRef ? true : false, // Se veio de indicação = comprador
+        permission: indicadorRef ? 'buyer' : 'producer', // Indicado = buyer, sem indicação = producer
+        accountStatus: 'ACTIVE', // Já ativo
+        status: true,
+        codeRef, // Código de referência do novo usuário
+        indicadorRef, // Código do indicador (se houver)
+      },
+    });
+
+    // Cria registro de referral para o novo usuário
+    await this.prisma.referral.create({
+      data: {
+        userId: user.userId,
+        referralLink: codeRef,
+        totalReferrals: 0,
+        totalEarnings: 0,
       },
     });
 

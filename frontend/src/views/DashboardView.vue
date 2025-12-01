@@ -179,44 +179,36 @@
       <!-- Revenue Chart -->
       <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-4 md:p-6">
         <h3 class="text-base md:text-lg font-semibold text-slate-900 dark:text-white mb-4">Receita dos Últimos 7 Dias</h3>
-        <div class="h-64 flex items-center justify-center bg-slate-50 dark:bg-slate-700 rounded-xl">
-          <p class="text-slate-500 dark:text-slate-400">Gráfico de receita (implementar com Chart.js)</p>
-        </div>
+        <div ref="chartRef" class="h-64"></div>
       </div>
 
       <!-- Payment Methods -->
       <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-4 md:p-6">
         <h3 class="text-base md:text-lg font-semibold text-slate-900 dark:text-white mb-4">Métodos de Pagamento</h3>
-        <div class="space-y-4">
-          <div class="flex items-center justify-between">
+        <div v-if="paymentMethods.length > 0" class="space-y-4">
+          <div 
+            v-for="method in paymentMethods" 
+            :key="method.method"
+            class="flex items-center justify-between"
+          >
             <div class="flex items-center">
-              <div class="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center">
-                <span class="text-xs font-bold text-purple-600 dark:text-purple-400">PIX</span>
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center"
+                   :class="getMethodColor(method.method).bg">
+                <span v-if="method.method === 'pix'" class="text-xs font-bold" :class="getMethodColor(method.method).text">PIX</span>
+                <CreditCardIcon v-else class="w-4 h-4" :class="getMethodColor(method.method).text" />
               </div>
-              <span class="ml-3 text-slate-900 dark:text-white text-sm md:text-base">PIX</span>
+              <span class="ml-3 text-slate-900 dark:text-white text-sm md:text-base">{{ getMethodName(method.method) }}</span>
             </div>
             <div class="flex items-center">
               <div class="w-32 bg-slate-200 dark:bg-slate-600 rounded-full h-2 mr-3">
-                <div class="bg-purple-600 h-2 rounded-full" style="width: 85%"></div>
+                <div class="h-2 rounded-full" :class="getMethodColor(method.method).bar" :style="`width: ${method.percentage}%`"></div>
               </div>
-              <span class="text-sm text-slate-600 dark:text-slate-400">85%</span>
+              <span class="text-sm text-slate-600 dark:text-slate-400">{{ method.percentage }}%</span>
             </div>
           </div>
-          
-          <div class="flex items-center justify-between">
-            <div class="flex items-center">
-              <div class="w-8 h-8 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center">
-                <CreditCardIcon class="w-4 h-4 text-green-600 dark:text-green-400" />
-              </div>
-              <span class="ml-3 text-slate-900 dark:text-white text-sm md:text-base">Cartão</span>
-            </div>
-            <div class="flex items-center">
-              <div class="w-32 bg-slate-200 dark:bg-slate-600 rounded-full h-2 mr-3">
-                <div class="bg-green-600 h-2 rounded-full" style="width: 15%"></div>
-              </div>
-              <span class="text-sm text-slate-600 dark:text-slate-400">15%</span>
-            </div>
-          </div>
+        </div>
+        <div v-else class="text-center py-8">
+          <p class="text-slate-500 dark:text-slate-400">Nenhuma venda registrada ainda</p>
         </div>
       </div>
     </div>
@@ -225,11 +217,12 @@
 </template>
 
 <script>
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted, computed, nextTick } from 'vue'
 import { useAuthStore } from '../stores/auth'
 import { formatCurrency, formatDate } from '../services/api'
 import api from '../services/api'
 import StatusBadge from '../components/StatusBadge.vue'
+import * as echarts from 'echarts'
 import {
   BanknotesIcon,
   ArrowDownIcon,
@@ -267,24 +260,164 @@ export default {
       monthSales: 0
     })
     const recentTransactions = ref([])
+    const paymentMethods = ref([])
+    const chartRef = ref(null)
     const loading = ref(false)
+    let chartInstance = null
+
+    const initChart = async () => {
+      try {
+        const { data } = await api.get('/dashboard/chart-data')
+        
+        await nextTick()
+        
+        if (!chartRef.value) return
+        
+        // Inicializa o gráfico
+        chartInstance = echarts.init(chartRef.value)
+        
+        const option = {
+          tooltip: {
+            trigger: 'axis',
+            formatter: (params) => {
+              const date = new Date(params[0].axisValue).toLocaleDateString('pt-BR')
+              return `${date}<br/>Receita: R$ ${params[0].value.toFixed(2)}`
+            }
+          },
+          xAxis: {
+            type: 'category',
+            data: data.days.map(d => d.date),
+            axisLabel: {
+              formatter: (value) => {
+                const date = new Date(value)
+                return `${date.getDate()}/${date.getMonth() + 1}`
+              }
+            }
+          },
+          yAxis: {
+            type: 'value',
+            axisLabel: {
+              formatter: (value) => `R$ ${value.toFixed(0)}`
+            }
+          },
+          series: [{
+            data: data.days.map(d => d.revenue),
+            type: 'line',
+            smooth: true,
+            areaStyle: {
+              color: {
+                type: 'linear',
+                x: 0,
+                y: 0,
+                x2: 0,
+                y2: 1,
+                colorStops: [{
+                  offset: 0,
+                  color: 'rgba(147, 51, 234, 0.3)'
+                }, {
+                  offset: 1,
+                  color: 'rgba(147, 51, 234, 0.05)'
+                }]
+              }
+            },
+            lineStyle: {
+              color: '#9333ea',
+              width: 2
+            },
+            itemStyle: {
+              color: '#9333ea'
+            }
+          }],
+          grid: {
+            left: '3%',
+            right: '4%',
+            bottom: '3%',
+            top: '3%',
+            containLabel: true
+          }
+        }
+        
+        chartInstance.setOption(option)
+        
+        // Responsivo
+        window.addEventListener('resize', () => {
+          chartInstance?.resize()
+        })
+      } catch (error) {
+        console.error('Erro ao carregar dados do gráfico:', error)
+      }
+    }
+
+    const fetchPaymentMethods = async () => {
+      try {
+        const { data } = await api.get('/dashboard/payment-methods')
+        paymentMethods.value = data
+      } catch (error) {
+        console.error('Erro ao carregar métodos de pagamento:', error)
+      }
+    }
+
+    const getMethodName = (method) => {
+      const names = {
+        pix: 'PIX',
+        credit_card: 'Cartão de Crédito',
+        boleto: 'Boleto'
+      }
+      return names[method] || method
+    }
+
+    const getMethodColor = (method) => {
+      const colors = {
+        pix: {
+          bg: 'bg-purple-100 dark:bg-purple-900/30',
+          text: 'text-purple-600 dark:text-purple-400',
+          bar: 'bg-purple-600'
+        },
+        credit_card: {
+          bg: 'bg-green-100 dark:bg-green-900/30',
+          text: 'text-green-600 dark:text-green-400',
+          bar: 'bg-green-600'
+        },
+        boleto: {
+          bg: 'bg-yellow-100 dark:bg-yellow-900/30',
+          text: 'text-yellow-600 dark:text-yellow-400',
+          bar: 'bg-yellow-600'
+        }
+      }
+      return colors[method] || colors.pix
+    }
 
     const fetchDashboardData = async () => {
       loading.value = true
       try {
-        // Fetch stats
-        const [statsResponse, transactionsResponse] = await Promise.all([
-          api.get('/transactions/stats'),
-          api.get('/transactions?limit=5')
+        // Fetch stats e vendas recentes
+        const [statsResponse, salesResponse] = await Promise.all([
+          api.get('/dashboard/stats'),
+          api.get('/dashboard/recent-sales')
         ])
         
         stats.value = statsResponse.data
-        recentTransactions.value = transactionsResponse.data.transactions || []
+        recentTransactions.value = salesResponse.data || []
         
-        // Update user balance
-        await authStore.fetchBalance()
+        // Atualiza saldo do usuário no store
+        if (authStore.user) {
+          authStore.user.saldo = statsResponse.data.balance
+        }
+
+        // Carrega gráfico e métodos de pagamento
+        await Promise.all([
+          initChart(),
+          fetchPaymentMethods()
+        ])
       } catch (error) {
-        console.error('Error fetching dashboard data:', error)
+        console.error('Erro ao carregar dados do dashboard:', error)
+        // Define valores padrão em caso de erro
+        stats.value = {
+          balance: authStore.user?.saldo || 0,
+          todayReceived: 0,
+          todayWithdrawn: 0,
+          monthSales: 0
+        }
       } finally {
         loading.value = false
       }
@@ -298,9 +431,13 @@ export default {
       authStore,
       stats,
       recentTransactions,
+      paymentMethods,
+      chartRef,
       loading,
       formatCurrency,
-      formatDate
+      formatDate,
+      getMethodName,
+      getMethodColor
     }
   }
 }

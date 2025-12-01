@@ -13,10 +13,10 @@
 
       <div v-else-if="user" class="max-w-4xl">
         <!-- Profile Header Card -->
-        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-6 mb-8">
-          <div class="flex items-center space-x-6">
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-4 md:p-6 mb-6 md:mb-8">
+          <div class="flex flex-col md:flex-row md:items-center space-y-4 md:space-y-0 md:space-x-6">
             <!-- Avatar -->
-            <div class="relative">
+            <div class="relative mx-auto md:mx-0">
               <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-purple-600 rounded-full flex items-center justify-center">
                 <span class="text-white text-2xl font-bold">{{ userInitials }}</span>
               </div>
@@ -26,10 +26,10 @@
             </div>
             
             <!-- User Info -->
-            <div class="flex-1">
-              <h2 class="text-2xl font-bold text-slate-900 dark:text-white">{{ user.name }}</h2>
-              <p class="text-slate-600 dark:text-slate-400">{{ user.email }}</p>
-              <div class="flex items-center mt-2">
+            <div class="flex-1 text-center md:text-left">
+              <h2 class="text-xl md:text-2xl font-bold text-slate-900 dark:text-white">{{ user.name }}</h2>
+              <p class="text-sm md:text-base text-slate-600 dark:text-slate-400 truncate">{{ user.email }}</p>
+              <div class="flex items-center justify-center md:justify-start mt-2">
                 <span class="bg-green-100 dark:bg-green-900/20 text-green-800 dark:text-green-400 px-2 py-1 rounded-full text-xs font-medium">
                   <CheckCircleIcon class="w-3 h-3 inline mr-1" />
                   Conta Ativa
@@ -38,29 +38,30 @@
             </div>
 
             <!-- Balance Card -->
-            <div class="bg-slate-50 dark:bg-slate-700 rounded-lg p-4 text-center">
-              <p class="text-sm text-slate-600 dark:text-slate-400 mb-1">Saldo Disponível</p>
-              <p class="text-2xl font-bold text-purple-600 dark:text-purple-400">{{ formatCurrency(user.saldo || 0) }}</p>
+            <div class="bg-slate-50 dark:bg-slate-700 rounded-lg p-4 text-center w-full md:w-auto">
+              <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400 mb-1">Saldo Disponível</p>
+              <p class="text-xl md:text-2xl font-bold text-purple-600 dark:text-purple-400">{{ formatCurrency(user.saldo || 0) }}</p>
             </div>
           </div>
         </div>
 
         <!-- Tabs -->
-        <div class="border-b border-slate-200 dark:border-slate-700 mb-8">
-          <nav class="-mb-px flex space-x-8">
+        <div class="border-b border-slate-200 dark:border-slate-700 mb-6 md:mb-8 overflow-x-auto">
+          <nav class="-mb-px flex space-x-4 md:space-x-8 min-w-max md:min-w-0">
             <button 
               v-for="tab in tabs" 
               :key="tab.id" 
               @click="activeTab = tab.id"
               :class="[
-                'py-4 px-1 border-b-2 font-medium text-sm transition-colors',
+                'py-3 md:py-4 px-1 border-b-2 font-medium text-xs md:text-sm transition-colors whitespace-nowrap',
                 activeTab === tab.id
                   ? 'border-purple-500 text-purple-600 dark:text-purple-400'
                   : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 dark:text-slate-400 dark:hover:text-slate-300'
               ]"
             >
-              <component :is="tab.icon" class="w-5 h-5 inline mr-2" />
-              {{ tab.name }}
+              <component :is="tab.icon" class="w-4 h-4 md:w-5 md:h-5 inline mr-1 md:mr-2" />
+              <span class="hidden sm:inline">{{ tab.name }}</span>
+              <span class="sm:hidden">{{ tab.name.split(' ')[0] }}</span>
             </button>
           </nav>
         </div>
@@ -68,8 +69,8 @@
         <!-- Tab Content -->
         <div class="space-y-8">
           <!-- Personal Info Tab -->
-          <div v-if="activeTab === 'personal'" class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-6">
-            <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-6">Informações Pessoais</h3>
+          <div v-if="activeTab === 'personal'" class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-4 md:p-6">
+            <h3 class="text-base md:text-lg font-semibold text-slate-900 dark:text-white mb-4 md:mb-6">Informações Pessoais</h3>
             
             <form @submit.prevent="updateProfile" class="space-y-6">
               <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -132,7 +133,7 @@
                 <button 
                   type="submit" 
                   :disabled="updating"
-                  class="bg-purple-600 hover:bg-purple-700 disabled:bg-purple-400 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center"
+                  class="w-full md:w-auto bg-purple-600 hover:bg-purple-700 disabled:bg-purple-400 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center justify-center"
                 >
                   <span v-if="updating" class="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></span>
                   {{ updating ? 'Salvando...' : 'Salvar Alterações' }}
@@ -142,24 +143,24 @@
           </div>
 
           <!-- Security Tab -->
-          <div v-if="activeTab === 'security'" class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-6">
-            <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-6">Segurança</h3>
+          <div v-if="activeTab === 'security'" class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-4 md:p-6">
+            <h3 class="text-base md:text-lg font-semibold text-slate-900 dark:text-white mb-4 md:mb-6">Segurança</h3>
             
             <div class="space-y-6">
               <!-- Change Password -->
               <div class="border border-slate-200 dark:border-slate-700 rounded-lg p-4">
-                <h4 class="font-medium text-slate-900 dark:text-white mb-2">Alterar Senha</h4>
-                <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Mantenha sua conta segura com uma senha forte</p>
-                <button class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 px-4 py-2 rounded-lg font-medium transition-colors">
+                <h4 class="text-sm md:text-base font-medium text-slate-900 dark:text-white mb-2">Alterar Senha</h4>
+                <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400 mb-4">Mantenha sua conta segura com uma senha forte</p>
+                <button class="w-full md:w-auto bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 px-4 py-2 rounded-lg font-medium transition-colors">
                   Alterar Senha
                 </button>
               </div>
 
               <!-- Two Factor -->
               <div class="border border-slate-200 dark:border-slate-700 rounded-lg p-4">
-                <h4 class="font-medium text-slate-900 dark:text-white mb-2">Autenticação de Dois Fatores</h4>
-                <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Adicione uma camada extra de segurança à sua conta</p>
-                <button class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg font-medium transition-colors">
+                <h4 class="text-sm md:text-base font-medium text-slate-900 dark:text-white mb-2">Autenticação de Dois Fatores</h4>
+                <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400 mb-4">Adicione uma camada extra de segurança à sua conta</p>
+                <button class="w-full md:w-auto bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg font-medium transition-colors">
                   Configurar 2FA
                 </button>
               </div>
@@ -167,17 +168,17 @@
           </div>
 
           <!-- Preferences Tab -->
-          <div v-if="activeTab === 'preferences'" class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-6">
-            <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-6">Preferências</h3>
+          <div v-if="activeTab === 'preferences'" class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-4 md:p-6">
+            <h3 class="text-base md:text-lg font-semibold text-slate-900 dark:text-white mb-4 md:mb-6">Preferências</h3>
             
             <div class="space-y-6">
               <!-- Theme -->
-              <div class="flex items-center justify-between">
-                <div>
-                  <h4 class="font-medium text-slate-900 dark:text-white">Tema</h4>
-                  <p class="text-sm text-slate-600 dark:text-slate-400">Escolha entre tema claro ou escuro</p>
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-3 sm:space-y-0">
+                <div class="flex-1">
+                  <h4 class="text-sm md:text-base font-medium text-slate-900 dark:text-white">Tema</h4>
+                  <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">Escolha entre tema claro ou escuro</p>
                 </div>
-                <button @click="toggleDarkMode" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 px-4 py-2 rounded-lg font-medium transition-colors">
+                <button @click="toggleDarkMode" class="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 px-4 py-2 rounded-lg font-medium transition-colors whitespace-nowrap">
                   <SunIcon v-if="isDark" class="w-4 h-4 inline mr-2" />
                   <MoonIcon v-else class="w-4 h-4 inline mr-2" />
                   {{ isDark ? 'Tema Claro' : 'Tema Escuro' }}
@@ -185,10 +186,10 @@
               </div>
 
               <!-- Notifications -->
-              <div class="flex items-center justify-between">
-                <div>
-                  <h4 class="font-medium text-slate-900 dark:text-white">Notificações</h4>
-                  <p class="text-sm text-slate-600 dark:text-slate-400">Receba notificações sobre suas vendas</p>
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-3 sm:space-y-0">
+                <div class="flex-1">
+                  <h4 class="text-sm md:text-base font-medium text-slate-900 dark:text-white">Notificações</h4>
+                  <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">Receba notificações sobre suas vendas</p>
                 </div>
                 <label class="relative inline-flex items-center cursor-pointer">
                   <input v-model="notifications" type="checkbox" class="sr-only peer" />
@@ -243,7 +244,7 @@ const formatCurrency = (value) => {
   return new Intl.NumberFormat('pt-BR', {
     style: 'currency',
     currency: 'BRL'
-  }).format(value / 100)
+  }).format(value)
 }
 
 const loadProfile = async () => {

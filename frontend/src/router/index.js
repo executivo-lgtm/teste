@@ -23,6 +23,18 @@ const router = createRouter({
       meta: { guest: true }
     },
     {
+      path: '/register/:referralCode',
+      name: 'register-referral',
+      component: () => import('../views/auth/RegisterView.vue'),
+      meta: { guest: true }
+    },
+    {
+      path: '/auth/magic-login',
+      name: 'magic-login',
+      component: () => import('../views/auth/MagicLoginView.vue'),
+      meta: { guest: true }
+    },
+    {
       path: '/dashboard',
       name: 'dashboard',
       component: () => import('../views/DashboardView.vue'),
@@ -164,6 +176,30 @@ const router = createRouter({
       path: '/produtor/financeiro',
       name: 'producer-financial',
       component: () => import('../views/FinancialView.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/produtor/compradores',
+      name: 'buyers-management',
+      component: () => import('../views/BuyersManagementView.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/marketplace',
+      name: 'marketplace',
+      component: () => import('../views/MarketplaceView.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/products/new',
+      name: 'product-create',
+      component: () => import('../views/ProductEditView.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/products/:id/edit',
+      name: 'product-edit',
+      component: () => import('../views/ProductEditView.vue'),
       meta: { requiresAuth: true }
     },
     {

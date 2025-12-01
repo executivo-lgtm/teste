@@ -36,7 +36,7 @@
       <div class="bg-slate-50 dark:bg-slate-800 rounded-lg p-3 mb-3">
         <div class="flex items-center justify-between">
           <span class="text-xs text-slate-600 dark:text-slate-400">Saldo Disponível</span>
-          <span class="text-sm font-semibold text-purple-600 dark:text-purple-400">{{ formatCurrency(authStore.user?.balance || 0) }}</span>
+          <span class="text-sm font-semibold text-purple-600 dark:text-purple-400">{{ formatCurrency(authStore.user?.saldo || 0) }}</span>
         </div>
       </div>
       
@@ -53,12 +53,12 @@
   </div>
 
   <!-- Mobile Menu Button -->
-  <button @click="sidebarOpen = true" class="md:hidden fixed top-4 left-4 z-50 p-2 bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-slate-200 dark:border-slate-700">
+  <button @click="sidebarOpen = true" class="md:hidden fixed top-4 left-4 z-30 p-2 bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-slate-200 dark:border-slate-700">
     <Bars3Icon class="w-5 h-5 text-slate-600 dark:text-slate-400" />
   </button>
 
   <!-- Mobile Sidebar Overlay -->
-  <div v-if="sidebarOpen" @click="sidebarOpen = false" class="fixed inset-0 z-40 bg-black bg-opacity-50 md:hidden"></div>
+  <div v-if="sidebarOpen" @click="sidebarOpen = false" class="fixed inset-0 z-40 bg-black bg-opacity-50 md:hidden transition-opacity"></div>
 
 
 </template>
@@ -79,12 +79,14 @@ import {
   UserGroupIcon,
   ChartBarIcon,
   UserIcon,
-  CogIcon
+  CogIcon,
+  UsersIcon,
+  ShoppingCartIcon
 } from '@heroicons/vue/24/outline'
 
 export default {
   name: 'NavBar',
-  components: { Bars3Icon, XMarkIcon, SunIcon, MoonIcon, ArrowRightOnRectangleIcon, HomeIcon, CubeIcon, ShareIcon, UserGroupIcon, ChartBarIcon, UserIcon, CogIcon },
+  components: { Bars3Icon, XMarkIcon, SunIcon, MoonIcon, ArrowRightOnRectangleIcon, HomeIcon, CubeIcon, ShareIcon, UserGroupIcon, ChartBarIcon, UserIcon, CogIcon, UsersIcon, ShoppingCartIcon },
   setup() {
     const router = useRouter()
     const route = useRoute()
@@ -92,15 +94,36 @@ export default {
     const sidebarOpen = ref(false)
     const isDark = ref(false)
 
-    const navigation = [
-      { name: 'Dashboard', href: '/dashboard', icon: HomeIcon },
-      { name: 'Produtos', href: '/products', icon: CubeIcon },
-      { name: 'Afiliação', href: '/affiliate-market', icon: ShareIcon },
-      { name: 'Quem Indica', href: '/referrals', icon: UserGroupIcon },
-      { name: 'Relatórios', href: '/reports', icon: ChartBarIcon },
-      { name: 'Integrações', href: '/integrations', icon: CogIcon },
-      { name: 'Perfil', href: '/profile', icon: UserIcon }
-    ]
+    // Menu diferente para produtor e comprador
+    const navigation = computed(() => {
+      const user = authStore.user
+      
+      // Se é comprador (purchaseOrigin = true e não é producer/admin)
+      const isCustomer = user?.purchaseOrigin === true && 
+                        user?.permission !== 'producer' && 
+                        user?.permission !== 'admin'
+      
+      if (isCustomer) {
+        // Menu do Comprador
+        return [
+          { name: 'Meus Produtos', href: '/aluno/meus-cursos', icon: CubeIcon },
+          { name: 'Marketplace', href: '/marketplace', icon: ShoppingCartIcon },
+          { name: 'Perfil', href: '/profile', icon: UserIcon }
+        ]
+      }
+      
+      // Menu do Produtor (padrão)
+      return [
+        { name: 'Dashboard', href: '/dashboard', icon: HomeIcon },
+        { name: 'Produtos', href: '/products', icon: CubeIcon },
+        { name: 'Compradores', href: '/produtor/compradores', icon: UsersIcon },
+        { name: 'Afiliação', href: '/affiliate-market', icon: ShareIcon },
+        { name: 'Quem Indica', href: '/referrals', icon: UserGroupIcon },
+        { name: 'Relatórios', href: '/reports', icon: ChartBarIcon },
+        { name: 'Integrações', href: '/integrations', icon: CogIcon },
+        { name: 'Perfil', href: '/profile', icon: UserIcon }
+      ]
+    })
 
     const userInitials = computed(() => {
       if (!authStore.user?.name) return 'U'
@@ -108,7 +131,7 @@ export default {
     })
 
     const formatCurrency = (value) => {
-      return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value / 100)
+      return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value)
     }
 
     const toggleDarkMode = () => {
@@ -142,7 +165,8 @@ export default {
       navigation,
       formatCurrency, 
       toggleDarkMode, 
-      logout
+      logout,
+      route
     }
   }
 }

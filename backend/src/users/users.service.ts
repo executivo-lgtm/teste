@@ -34,4 +34,76 @@ export class UsersService {
       data: { saldo: { increment: amount } },
     });
   }
+
+  async getIndicados(userId: string) {
+    // Busca o código de referência do usuário
+    const user = await this.prisma.user.findUnique({
+      where: { userId },
+      select: { codeRef: true },
+    });
+
+    if (!user?.codeRef) {
+      return [];
+    }
+
+    // Busca todos os usuários indicados por este código
+    const indicados = await this.prisma.user.findMany({
+      where: {
+        indicadorRef: user.codeRef,
+      },
+      select: {
+        id: true,
+        userId: true,
+        name: true,
+        email: true,
+        status: true,
+        createdAt: true,
+        permission: true,
+      },
+      orderBy: {
+        createdAt: 'desc',
+      },
+    });
+
+    return indicados;
+  }
+
+  async getReferralStats(userId: string) {
+    // Busca o referral do usuário
+    const referral = await this.prisma.referral.findUnique({
+      where: { userId },
+      include: {
+        referralSales: {
+          orderBy: {
+            createdAt: 'desc',
+          },
+        },
+      },
+    });
+
+    if (!referral) {
+      return {
+        sales: [],
+        totalEarnings: 0,
+      };
+    }
+
+    // Formata as vendas para o frontend
+    const sales = referral.referralSales.map((sale) => ({
+      id: sale.id,
+      date: sale.createdAt,
+      producer: {
+        name: sale.producerName,
+        email: sale.producerEmail,
+      },
+      origin: sale.origin,
+      saleValue: Number(sale.saleValue),
+      commission: Number(sale.commission),
+    }));
+
+    return {
+      sales,
+      totalEarnings: Number(referral.totalEarnings),
+    };
+  }
 }

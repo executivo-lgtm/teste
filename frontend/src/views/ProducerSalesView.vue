@@ -1,5 +1,6 @@
 <template>
-  <div class="container mx-auto px-4 py-8">
+  <div class="min-h-screen bg-slate-50 dark:bg-slate-900 md:ml-64">
+    <div class="container mx-auto px-4 py-8">
     <div class="mb-8">
       <h1 class="text-3xl font-bold text-gray-900">Minhas Vendas</h1>
       <p class="text-gray-600 mt-2">Acompanhe suas vendas e métricas</p>

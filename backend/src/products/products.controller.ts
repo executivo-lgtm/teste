@@ -24,9 +24,19 @@ export class ProductsController {
     return this.productsService.create(createProductDto, user.userId);
   }
 
+  @Get('marketplace')
+  getMarketplace(@CurrentUser() user: any) {
+    return this.productsService.getMarketplace(user.id);
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.productsService.findOne(+id);
+  }
+
+  @Put(':id')
+  update(@Param('id') id: string, @Body() updateProductDto: any, @CurrentUser() user: any) {
+    return this.productsService.update(+id, updateProductDto, user.userId);
   }
 
   @Get('public/:userId/:productId')
