@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-slate-50 dark:bg-slate-900 md:ml-64">
-    <div class="p-4 md:p-6">
+    <div class="pt-16 md:pt-6 p-4 md:p-6">
       <!-- Header -->
       <div class="flex justify-between items-center mb-8">
         <div>
@@ -13,8 +13,38 @@
         </button>
       </div>
 
+      <!-- Loading Skeleton -->
+      <div v-if="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
+        <div v-for="i in 8" :key="i" class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg overflow-hidden animate-pulse">
+          <!-- Skeleton Image -->
+          <div class="w-full h-48 bg-slate-200 dark:bg-slate-700"></div>
+          
+          <!-- Skeleton Content -->
+          <div class="p-6">
+            <div class="h-6 bg-slate-200 dark:bg-slate-700 rounded w-3/4 mb-2"></div>
+            <div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-full mb-2"></div>
+            <div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-2/3 mb-4"></div>
+            
+            <div class="flex items-center justify-between mb-4">
+              <div class="h-8 bg-slate-200 dark:bg-slate-700 rounded w-24"></div>
+              <div class="h-6 bg-slate-200 dark:bg-slate-700 rounded w-16"></div>
+            </div>
+            
+            <div class="mb-4 p-3 bg-slate-50 dark:bg-slate-900 rounded-lg">
+              <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded w-20 mb-2"></div>
+              <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded w-full"></div>
+            </div>
+            
+            <div class="flex space-x-2">
+              <div class="flex-1 h-10 bg-slate-200 dark:bg-slate-700 rounded-lg"></div>
+              <div class="flex-1 h-10 bg-slate-200 dark:bg-slate-700 rounded-lg"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
       <!-- Products Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
+      <div v-else-if="products.length > 0" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
         <div v-for="product in products" :key="product.id" class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group">
           <div class="relative">
             <div v-if="!product.image" class="w-full h-48 bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center">
@@ -68,7 +98,7 @@
       </div>
 
       <!-- Empty State -->
-      <div v-if="products.length === 0" class="text-center py-16">
+      <div v-else class="text-center py-16">
         <div class="w-24 h-24 mx-auto mb-6 bg-purple-100 dark:bg-purple-900/20 rounded-full flex items-center justify-center">
           <CubeIcon class="w-12 h-12 text-purple-600" />
         </div>
@@ -102,6 +132,7 @@ const router = useRouter()
 const authStore = useAuthStore()
 const products = ref([])
 const showCreateModal = ref(false)
+const loading = ref(true)
 
 const formatCurrency = (value) => {
   return new Intl.NumberFormat('pt-BR', {
@@ -112,12 +143,15 @@ const formatCurrency = (value) => {
 
 const loadProducts = async () => {
   try {
+    loading.value = true
     console.log('Carregando produtos...')
     const response = await api.get('/products')
     console.log('Produtos carregados:', response.data)
     products.value = response.data
   } catch (error) {
     console.error('Erro ao carregar produtos:', error)
+  } finally {
+    loading.value = false
   }
 }
 

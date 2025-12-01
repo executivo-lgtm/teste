@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 md:ml-64">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 md:pt-8 pb-8">
       <!-- Header -->
       <div class="mb-8">
         <h1 class="text-3xl font-bold text-slate-900 dark:text-white">
@@ -11,9 +11,34 @@
         </p>
       </div>
 
-      <!-- Loading -->
-      <div v-if="loading" class="flex justify-center items-center py-12">
-        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+      <!-- Loading Skeleton -->
+      <div v-if="loading" class="space-y-4">
+        <div v-for="i in 5" :key="i" class="bg-white dark:bg-slate-800 rounded-lg shadow-sm p-6 animate-pulse">
+          <div class="flex items-start justify-between">
+            <div class="flex-1 flex items-center gap-3">
+              <div class="h-12 w-12 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+              <div class="flex-1">
+                <div class="h-5 bg-slate-200 dark:bg-slate-700 rounded w-40 mb-2"></div>
+                <div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-56"></div>
+              </div>
+            </div>
+            <div class="h-9 w-32 bg-slate-200 dark:bg-slate-700 rounded"></div>
+          </div>
+          <div class="mt-4 grid grid-cols-3 gap-4">
+            <div>
+              <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded w-20 mb-2"></div>
+              <div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-16"></div>
+            </div>
+            <div>
+              <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded w-24 mb-2"></div>
+              <div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-20"></div>
+            </div>
+            <div>
+              <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded w-28 mb-2"></div>
+              <div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-24"></div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Empty State -->

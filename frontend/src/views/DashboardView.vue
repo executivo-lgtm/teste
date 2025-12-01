@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-slate-50 dark:bg-slate-900 md:ml-64">
-    <div class="p-4 md:p-6">
+    <div class="pt-16 md:pt-6 p-4 md:p-6">
       <!-- Welcome Header -->
       <div class="mb-6 md:mb-8">
         <h2 class="text-xl md:text-2xl font-bold text-slate-900 dark:text-white">Bem-vindo de volta, {{ authStore.user?.name }}!</h2>
@@ -8,7 +8,20 @@
       </div>
 
     <!-- Stats Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-6 md:mb-8">
+    <div v-if="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-6 md:mb-8">
+      <!-- Skeleton Cards -->
+      <div v-for="i in 4" :key="i" class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-4 md:p-6 animate-pulse">
+        <div class="flex items-center">
+          <div class="w-12 h-12 bg-slate-200 dark:bg-slate-700 rounded-xl"></div>
+          <div class="ml-4 flex-1">
+            <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded w-24 mb-2"></div>
+            <div class="h-6 bg-slate-200 dark:bg-slate-700 rounded w-32"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-6 md:mb-8">
       <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-4 md:p-6 hover:shadow-md transition-shadow group">
         <div class="flex items-center">
           <div class="flex-shrink-0">
@@ -67,7 +80,46 @@
     </div>
 
     <!-- Quick Actions -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 mb-6 md:mb-8">
+    <div v-if="loading" class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 mb-6 md:mb-8">
+      <!-- Skeleton Quick Actions -->
+      <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-4 md:p-6 animate-pulse">
+        <div class="h-5 bg-slate-200 dark:bg-slate-700 rounded w-32 mb-4"></div>
+        <div class="space-y-3">
+          <div v-for="i in 4" :key="i" class="flex items-center p-3">
+            <div class="w-10 h-10 bg-slate-200 dark:bg-slate-700 rounded-lg"></div>
+            <div class="ml-3 flex-1">
+              <div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-24 mb-2"></div>
+              <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded w-32"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Skeleton Transactions -->
+      <div class="lg:col-span-2 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-4 md:p-6 animate-pulse">
+        <div class="flex items-center justify-between mb-4">
+          <div class="h-5 bg-slate-200 dark:bg-slate-700 rounded w-40"></div>
+          <div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-20"></div>
+        </div>
+        <div class="space-y-3">
+          <div v-for="i in 5" :key="i" class="flex items-center justify-between p-3">
+            <div class="flex items-center flex-1">
+              <div class="w-10 h-10 bg-slate-200 dark:bg-slate-700 rounded-lg"></div>
+              <div class="ml-3 flex-1">
+                <div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-32 mb-2"></div>
+                <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded w-24"></div>
+              </div>
+            </div>
+            <div class="ml-4">
+              <div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-20 mb-2"></div>
+              <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded w-16"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div v-else class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 mb-6 md:mb-8">
       <!-- Quick Actions Card -->
       <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-4 md:p-6">
         <h3 class="text-base md:text-lg font-semibold text-slate-900 dark:text-white mb-4">Ações Rápidas</h3>

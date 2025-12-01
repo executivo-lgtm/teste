@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-slate-50 dark:bg-slate-900 md:ml-64">
-    <div class="p-4 md:p-6">
+    <div class="pt-16 md:pt-6 p-4 md:p-6">
       <!-- Header -->
       <div class="flex justify-between items-center mb-8">
         <div>

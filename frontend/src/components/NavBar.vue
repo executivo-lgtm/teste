@@ -53,8 +53,8 @@
   </div>
 
   <!-- Mobile Menu Button -->
-  <button @click="sidebarOpen = true" class="md:hidden fixed top-4 left-4 z-30 p-2 bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-slate-200 dark:border-slate-700">
-    <Bars3Icon class="w-5 h-5 text-slate-600 dark:text-slate-400" />
+  <button @click="sidebarOpen = true" class="md:hidden fixed top-3 left-3 z-30 p-2.5 bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+    <Bars3Icon class="w-6 h-6 text-slate-600 dark:text-slate-400" />
   </button>
 
   <!-- Mobile Sidebar Overlay -->

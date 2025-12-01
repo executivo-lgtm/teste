@@ -1,22 +1,22 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 md:ml-64">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 md:ml-64 overflow-x-hidden">
+    <div class="max-w-4xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 pt-16 md:pt-8 pb-4 sm:pb-6 md:pb-8">
       <!-- Header -->
-      <div class="mb-8">
+      <div class="mb-4 sm:mb-6 md:mb-8">
         <button 
           @click="$router.back()" 
-          class="mb-4 inline-flex items-center px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+          class="mb-3 sm:mb-4 inline-flex items-center px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
         >
-          <svg class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg class="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
           </svg>
           Voltar
         </button>
 
-        <h1 class="text-3xl font-bold text-slate-900 dark:text-white">
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
           {{ isEditing ? 'Editar Produto' : 'Novo Produto' }}
         </h1>
-        <p class="mt-2 text-slate-600 dark:text-slate-400">
+        <p class="mt-1 sm:mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
           {{ isEditing ? 'Atualize as informações do seu produto' : 'Crie um novo produto para vender' }}
         </p>
       </div>
@@ -31,49 +31,49 @@
       </div>
 
       <!-- Form -->
-      <div v-else class="bg-white dark:bg-slate-800 rounded-lg shadow-sm p-6 sm:p-8">
-        <form @submit.prevent="handleSubmit" class="space-y-8">
+      <div v-else class="bg-white dark:bg-slate-800 rounded-lg shadow-sm p-4 sm:p-6 md:p-8 overflow-y-auto max-h-[calc(100vh-12rem)]">
+        <form @submit.prevent="handleSubmit" class="space-y-6 sm:space-y-8">
           <!-- Informações Básicas -->
           <div>
-            <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-4">
+            <h3 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white mb-3 sm:mb-4">
               Informações Básicas
             </h3>
             
-            <div class="space-y-4">
+            <div class="space-y-3 sm:space-y-4">
               <div>
-                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                <label class="block text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 sm:mb-2">
                   Nome do Produto *
                 </label>
                 <input 
                   v-model="form.name" 
                   type="text" 
                   required 
-                  class="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white dark:bg-slate-700 text-slate-900 dark:text-white" 
+                  class="w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white dark:bg-slate-700 text-slate-900 dark:text-white" 
                   placeholder="Ex: Curso de Vue.js Avançado"
                 />
               </div>
               
               <div>
-                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                <label class="block text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 sm:mb-2">
                   Descrição
                 </label>
                 <textarea 
                   v-model="form.description" 
-                  rows="4" 
-                  class="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white dark:bg-slate-700 text-slate-900 dark:text-white" 
+                  rows="3" 
+                  class="w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white dark:bg-slate-700 text-slate-900 dark:text-white resize-none" 
                   placeholder="Descreva seu produto..."
                 ></textarea>
               </div>
               
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
-                  <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                  <label class="block text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 sm:mb-2">
                     Categoria *
                   </label>
                   <select 
                     v-model="form.category" 
                     required 
-                    class="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white dark:bg-slate-700 text-slate-900 dark:text-white"
+                    class="w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white dark:bg-slate-700 text-slate-900 dark:text-white"
                   >
                     <option value="">Selecione uma categoria</option>
                     <option value="Curso Online">Curso Online</option>
@@ -87,7 +87,7 @@
                 </div>
                 
                 <div>
-                  <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                  <label class="block text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 sm:mb-2">
                     Preço (R$) *
                   </label>
                   <input 
@@ -96,20 +96,20 @@
                     step="0.01" 
                     min="0" 
                     required 
-                    class="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white dark:bg-slate-700 text-slate-900 dark:text-white" 
+                    class="w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white dark:bg-slate-700 text-slate-900 dark:text-white" 
                     placeholder="0.00"
                   />
                 </div>
               </div>
               
               <div>
-                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                <label class="block text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 sm:mb-2">
                   URL da Imagem
                 </label>
                 <input 
                   v-model="form.image" 
                   type="url" 
-                  class="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white dark:bg-slate-700 text-slate-900 dark:text-white" 
+                  class="w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white dark:bg-slate-700 text-slate-900 dark:text-white" 
                   placeholder="https://exemplo.com/imagem.jpg"
                 />
                 <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -118,19 +118,19 @@
               </div>
 
               <!-- Preview da Imagem -->
-              <div v-if="form.image" class="mt-4">
-                <p class="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Preview:</p>
-                <img :src="form.image" alt="Preview" class="w-full max-w-md h-48 object-cover rounded-lg" />
+              <div v-if="form.image" class="mt-3 sm:mt-4">
+                <p class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Preview:</p>
+                <img :src="form.image" alt="Preview" class="w-full max-w-md h-32 sm:h-48 object-cover rounded-lg" />
               </div>
               
               <div>
-                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                <label class="block text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 sm:mb-2">
                   URL da Página de Vendas
                 </label>
                 <input 
                   v-model="form.salesUrl" 
                   type="url" 
-                  class="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white dark:bg-slate-700 text-slate-900 dark:text-white" 
+                  class="w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white dark:bg-slate-700 text-slate-900 dark:text-white" 
                   placeholder="https://exemplo.com/produto"
                 />
                 <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -139,12 +139,12 @@
               </div>
 
               <div>
-                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                <label class="block text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 sm:mb-2">
                   Status
                 </label>
                 <select 
                   v-model="form.status" 
-                  class="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white dark:bg-slate-700 text-slate-900 dark:text-white"
+                  class="w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white dark:bg-slate-700 text-slate-900 dark:text-white"
                 >
                   <option value="active">Ativo</option>
                   <option value="inactive">Inativo</option>
@@ -155,13 +155,13 @@
           </div>
 
           <!-- Programa de Afiliados -->
-          <div class="border-t border-slate-200 dark:border-slate-700 pt-8">
-            <div class="flex items-center justify-between mb-4">
+          <div class="border-t border-slate-200 dark:border-slate-700 pt-6 sm:pt-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0 mb-3 sm:mb-4">
               <div>
-                <h3 class="text-lg font-semibold text-slate-900 dark:text-white">
+                <h3 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
                   Programa de Afiliados
                 </h3>
-                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
                   Permita que outros promovam seu produto
                 </p>
               </div>
@@ -171,23 +171,23 @@
               </label>
             </div>
             
-            <div v-if="form.affiliateEnabled" class="space-y-4 mt-4">
+            <div v-if="form.affiliateEnabled" class="space-y-3 sm:space-y-4 mt-3 sm:mt-4">
               <div>
-                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                <label class="block text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 sm:mb-2">
                   Tipo de Afiliação
                 </label>
                 <select 
                   v-model="form.affiliateType" 
-                  class="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white dark:bg-slate-700 text-slate-900 dark:text-white"
+                  class="w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white dark:bg-slate-700 text-slate-900 dark:text-white"
                 >
                   <option value="open">Aberto - Qualquer um pode se afiliar</option>
                   <option value="approval">Aprovação - Requer autorização</option>
                 </select>
               </div>
               
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
-                  <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                  <label class="block text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 sm:mb-2">
                     Comissão (%)</label>
                   <input 
                     v-model="form.affiliateCommission" 
@@ -195,13 +195,13 @@
                     min="0" 
                     max="100" 
                     step="0.01" 
-                    class="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white dark:bg-slate-700 text-slate-900 dark:text-white" 
+                    class="w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white dark:bg-slate-700 text-slate-900 dark:text-white" 
                     placeholder="0.00"
                   />
                 </div>
                 
                 <div>
-                  <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                  <label class="block text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 sm:mb-2">
                     Comissão Recorrente (%)
                   </label>
                   <input 
@@ -210,7 +210,7 @@
                     min="0" 
                     max="100" 
                     step="0.01" 
-                    class="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white dark:bg-slate-700 text-slate-900 dark:text-white" 
+                    class="w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white dark:bg-slate-700 text-slate-900 dark:text-white" 
                     placeholder="0.00"
                   />
                 </div>
@@ -219,18 +219,18 @@
           </div>
 
           <!-- Actions -->
-          <div class="flex flex-col sm:flex-row justify-end gap-3 pt-6 border-t border-slate-200 dark:border-slate-700">
+          <div class="flex flex-col sm:flex-row justify-end gap-2 sm:gap-3 pt-4 sm:pt-6 border-t border-slate-200 dark:border-slate-700 sticky bottom-0 bg-white dark:bg-slate-800 -mx-4 sm:-mx-6 md:-mx-8 px-4 sm:px-6 md:px-8 pb-4 sm:pb-0">
             <button 
               type="button" 
               @click="$router.back()" 
-              class="px-6 py-3 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 font-medium transition-colors"
+              class="w-full sm:w-auto px-4 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 font-medium transition-colors"
             >
               Cancelar
             </button>
             <button 
               type="submit" 
               :disabled="saving"
-              class="px-6 py-3 bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white rounded-lg font-medium transition-all duration-200 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
+              class="w-full sm:w-auto px-4 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white rounded-lg font-medium transition-all duration-200 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {{ saving ? 'Salvando...' : (isEditing ? 'Atualizar Produto' : 'Criar Produto') }}
             </button>

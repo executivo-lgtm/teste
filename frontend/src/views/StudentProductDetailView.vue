@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 md:ml-64">
-    <div class="px-3 md:px-4 py-6">
+    <div class="px-3 md:px-4 pt-16 md:pt-6 pb-6">
       <!-- Loading -->
       <div v-if="loading" class="animate-pulse">
         <div class="h-8 bg-slate-200 dark:bg-slate-700 rounded w-1/3 mb-4"></div>

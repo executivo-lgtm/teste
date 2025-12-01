@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-slate-50 dark:bg-slate-900 md:ml-64">
-    <div class="container mx-auto px-4 py-8">
+    <div class="container mx-auto px-4 pt-16 md:pt-8 pb-8">
     <!-- Header -->
     <div class="mb-8">
       <h1 class="text-3xl font-bold text-gray-900">Início</h1>

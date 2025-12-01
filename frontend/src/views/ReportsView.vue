@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-slate-50 dark:bg-slate-900 md:ml-64">
-    <div class="p-4 md:p-6">
+    <div class="pt-16 md:pt-6 p-4 md:p-6">
       <!-- Header -->
       <div class="mb-8">
         <h1 class="text-3xl font-bold text-slate-900 dark:text-white">Relatórios</h1>
@@ -8,19 +8,19 @@
       </div>
 
       <!-- Filters -->
-      <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-6 mb-8">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-4 sm:p-6 mb-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           <div>
-            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Produto</label>
-            <select v-model="filters.product" class="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-slate-700 dark:text-white">
+            <label class="block text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 sm:mb-2">Produto</label>
+            <select v-model="filters.product" class="w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-slate-700 dark:text-white">
               <option value="">Todos os produtos</option>
               <option v-for="product in products" :key="product.id" :value="product.id">{{ product.name }}</option>
             </select>
           </div>
           
           <div>
-            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Categoria</label>
-            <select v-model="filters.category" class="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-slate-700 dark:text-white">
+            <label class="block text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 sm:mb-2">Categoria</label>
+            <select v-model="filters.category" class="w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-slate-700 dark:text-white">
               <option value="">Todas as categorias</option>
               <option value="sales">Vendas</option>
               <option value="subscriptions">Assinaturas</option>
@@ -34,8 +34,8 @@
           </div>
           
           <div>
-            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Período</label>
-            <select v-model="filters.period" class="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-slate-700 dark:text-white">
+            <label class="block text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 sm:mb-2">Período</label>
+            <select v-model="filters.period" class="w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-slate-700 dark:text-white">
               <option value="7d">Últimos 7 dias</option>
               <option value="30d">Últimos 30 dias</option>
               <option value="90d">Últimos 90 dias</option>
@@ -47,37 +47,52 @@
       </div>
 
       <!-- Dashboard Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-6 md:mb-8">
-        <div v-for="dashboard in dashboards" :key="dashboard.id" class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all duration-300 group">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform"
+      <div v-if="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6 mb-6 md:mb-8">
+        <!-- Skeleton Cards -->
+        <div v-for="i in 4" :key="i" class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-4 sm:p-6 animate-pulse">
+          <div class="flex items-center justify-between mb-3 sm:mb-4">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-slate-200 dark:bg-slate-700 rounded-xl"></div>
+          </div>
+          <div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-24 mb-2"></div>
+          <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded w-32 mb-4"></div>
+          <div class="flex items-center justify-between">
+            <div class="h-6 bg-slate-200 dark:bg-slate-700 rounded w-20"></div>
+            <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded w-16"></div>
+          </div>
+        </div>
+      </div>
+      
+      <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6 mb-6 md:mb-8">
+        <div v-for="dashboard in dashboards" :key="dashboard.id" class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-4 sm:p-6 hover:shadow-xl transition-all duration-300 group">
+          <div class="flex items-center justify-between mb-3 sm:mb-4">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform"
                  :class="getColorClass(dashboard.color)">
-              <component :is="dashboard.icon" class="w-6 h-6 text-white" />
+              <component :is="dashboard.icon" class="w-5 h-5 sm:w-6 sm:h-6 text-white" />
             </div>
           </div>
           
-          <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-2">{{ dashboard.name }}</h3>
-          <p class="text-slate-600 dark:text-slate-400 text-sm mb-4">{{ dashboard.description }}</p>
+          <h3 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white mb-1 sm:mb-2">{{ dashboard.name }}</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mb-3 sm:mb-4">{{ dashboard.description }}</p>
           
           <div class="flex items-center justify-between">
-            <div class="text-2xl font-bold" :class="getTextColorClass(dashboard.color)">{{ dashboard.value }}</div>
-            <div class="text-sm text-slate-500 dark:text-slate-400">{{ dashboard.count }} total</div>
+            <div class="text-xl sm:text-2xl font-bold" :class="getTextColorClass(dashboard.color)">{{ dashboard.value }}</div>
+            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">{{ dashboard.count }} total</div>
           </div>
         </div>
       </div>
 
       <!-- Main Chart -->
-      <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-6 mb-8">
-        <div class="flex items-center justify-between mb-6">
-          <h3 class="text-xl font-semibold text-slate-900 dark:text-white">{{ getChartTitle() }}</h3>
-          <div class="flex space-x-2">
+      <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-4 sm:p-6 mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0 mb-6">
+          <h3 class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white">{{ getChartTitle() }}</h3>
+          <div class="flex flex-wrap gap-2">
             <button 
               v-for="metric in chartMetrics" 
               :key="metric.id" 
               @click="activeMetric = metric.id"
               :disabled="isLoadingChart"
               :class="[
-                'px-4 py-2 rounded-lg text-sm font-medium transition-colors',
+                'px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap',
                 activeMetric === metric.id
                   ? 'bg-purple-600 text-white'
                   : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600',
@@ -97,42 +112,79 @@
       </div>
 
       <!-- Quick Reports -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <!-- Top Products -->
-        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-6">
-          <h3 class="text-xl font-semibold text-slate-900 dark:text-white mb-4">Produtos Mais Vendidos</h3>
-          <div class="space-y-4">
-            <div v-for="product in topProducts" :key="product.id" class="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-700/50 rounded-lg">
-              <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/20 rounded-lg flex items-center justify-center">
-                  <span class="text-purple-600 font-medium text-sm">{{ product.name.charAt(0) }}</span>
-                </div>
-                <div>
-                  <div class="font-medium text-slate-900 dark:text-white">{{ product.name }}</div>
-                  <div class="text-sm text-slate-500 dark:text-slate-400">{{ product.sales }} vendas</div>
+      <div v-if="loading" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
+        <!-- Skeleton Top Products -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-4 sm:p-6 animate-pulse">
+          <div class="h-5 bg-slate-200 dark:bg-slate-700 rounded w-48 mb-4"></div>
+          <div class="space-y-3 sm:space-y-4">
+            <div v-for="i in 5" :key="i" class="flex items-center justify-between p-3 sm:p-4">
+              <div class="flex items-center space-x-2 sm:space-x-3 flex-1">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 bg-slate-200 dark:bg-slate-700 rounded-lg"></div>
+                <div class="flex-1">
+                  <div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-32 mb-2"></div>
+                  <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded w-20"></div>
                 </div>
               </div>
-              <div class="text-right">
-                <div class="font-semibold text-slate-900 dark:text-white">R$ {{ formatCurrency(product.revenue) }}</div>
-                <div class="text-sm text-green-600">+{{ product.growth }}%</div>
+              <div class="ml-2">
+                <div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-20 mb-2"></div>
+                <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded w-12"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Skeleton Recent Activity -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-4 sm:p-6 animate-pulse">
+          <div class="h-5 bg-slate-200 dark:bg-slate-700 rounded w-40 mb-4"></div>
+          <div class="space-y-3 sm:space-y-4">
+            <div v-for="i in 5" :key="i" class="flex items-start space-x-2 sm:space-x-3">
+              <div class="w-7 h-7 sm:w-8 sm:h-8 bg-slate-200 dark:bg-slate-700 rounded-full"></div>
+              <div class="flex-1">
+                <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded w-full mb-2"></div>
+                <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded w-24"></div>
+              </div>
+              <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded w-16"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div v-else class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
+        <!-- Top Products -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-4 sm:p-6">
+          <h3 class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white mb-3 sm:mb-4">Produtos Mais Vendidos</h3>
+          <div class="space-y-3 sm:space-y-4">
+            <div v-for="product in topProducts" :key="product.id" class="flex items-center justify-between p-3 sm:p-4 bg-slate-50 dark:bg-slate-700/50 rounded-lg">
+              <div class="flex items-center space-x-2 sm:space-x-3 min-w-0 flex-1">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 bg-purple-100 dark:bg-purple-900/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <span class="text-purple-600 font-medium text-xs sm:text-sm">{{ product.name.charAt(0) }}</span>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="font-medium text-slate-900 dark:text-white text-sm sm:text-base truncate">{{ product.name }}</div>
+                  <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">{{ product.sales }} vendas</div>
+                </div>
+              </div>
+              <div class="text-right ml-2 flex-shrink-0">
+                <div class="font-semibold text-slate-900 dark:text-white text-sm sm:text-base">R$ {{ formatCurrency(product.revenue) }}</div>
+                <div class="text-xs sm:text-sm text-green-600">+{{ product.growth }}%</div>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Recent Activity -->
-        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-6">
-          <h3 class="text-xl font-semibold text-slate-900 dark:text-white mb-4">Atividade Recente</h3>
-          <div class="space-y-4">
-            <div v-for="activity in recentActivity" :key="activity.id" class="flex items-start space-x-3">
-              <div class="w-8 h-8 bg-slate-100 dark:bg-slate-700 rounded-full flex items-center justify-center">
-                <component :is="activity.icon" class="w-4 h-4 text-slate-600 dark:text-slate-400" />
+        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-4 sm:p-6">
+          <h3 class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white mb-3 sm:mb-4">Atividade Recente</h3>
+          <div class="space-y-3 sm:space-y-4">
+            <div v-for="activity in recentActivity" :key="activity.id" class="flex items-start space-x-2 sm:space-x-3">
+              <div class="w-7 h-7 sm:w-8 sm:h-8 bg-slate-100 dark:bg-slate-700 rounded-full flex items-center justify-center flex-shrink-0">
+                <component :is="activity.icon" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-600 dark:text-slate-400" />
               </div>
-              <div class="flex-1">
-                <p class="text-sm text-slate-900 dark:text-white">{{ activity.description }}</p>
+              <div class="flex-1 min-w-0">
+                <p class="text-xs sm:text-sm text-slate-900 dark:text-white">{{ activity.description }}</p>
                 <p class="text-xs text-slate-500 dark:text-slate-400">{{ formatDate(activity.date) }}</p>
               </div>
-              <div class="text-sm font-medium text-slate-900 dark:text-white">
+              <div class="text-xs sm:text-sm font-medium text-slate-900 dark:text-white flex-shrink-0">
                 {{ activity.value }}
               </div>
             </div>
@@ -171,6 +223,7 @@ const isLoadingChart = ref(false)
 const chartData = ref(null) // Armazena os dados do gráfico
 let chartAbortController = null
 let renderTimeout = null
+const loading = ref(true) // Estado de loading geral
 
 const filters = ref({
   product: '',
@@ -237,6 +290,7 @@ const formatDate = (date) => {
 
 const loadData = async () => {
   try {
+    loading.value = true
     const [productsRes, topProductsRes, activityRes, overviewRes] = await Promise.all([
       api.get('/products'),
       api.get('/reports/top-products'),
@@ -262,6 +316,8 @@ const loadData = async () => {
     dashboards.value[3].count = overviewRes.data.engagement.count
   } catch (error) {
     console.error('Erro ao carregar dados:', error)
+  } finally {
+    loading.value = false
   }
 }
 

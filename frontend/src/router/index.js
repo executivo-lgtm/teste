@@ -148,36 +148,36 @@ const router = createRouter({
       meta: { requiresAuth: true }
     },
     // Painéis do Produtor
-    {
-      path: '/produtor/inicio',
-      name: 'producer-dashboard',
-      component: () => import('../views/DashboardHomeView.vue'),
-      meta: { requiresAuth: true }
-    },
-    {
-      path: '/produtor/vendas',
-      name: 'producer-sales',
-      component: () => import('../views/ProducerSalesView.vue'),
-      meta: { requiresAuth: true }
-    },
+    // {
+    //   path: '/produtor/inicio',
+    //   name: 'producer-dashboard',
+    //   component: () => import('../views/DashboardHomeView.vue'),
+    //   meta: { requiresAuth: true }
+    // },
+    // {
+    //   path: '/produtor/vendas',
+    //   name: 'producer-sales',
+    //   component: () => import('../views/ProducerSalesView.vue'),
+    //   meta: { requiresAuth: true }
+    // },
     {
       path: '/produtor/produtos',
       name: 'producer-products',
       component: () => import('../views/ProductsView.vue'),
       meta: { requiresAuth: true }
     },
-    {
-      path: '/produtor/ofertas',
-      name: 'producer-offers',
-      component: () => import('../views/OffersView.vue'),
-      meta: { requiresAuth: true }
-    },
-    {
-      path: '/produtor/financeiro',
-      name: 'producer-financial',
-      component: () => import('../views/FinancialView.vue'),
-      meta: { requiresAuth: true }
-    },
+    // {
+    //   path: '/produtor/ofertas',
+    //   name: 'producer-offers',
+    //   component: () => import('../views/OffersView.vue'),
+    //   meta: { requiresAuth: true }
+    // },
+    // {
+    //   path: '/produtor/financeiro',
+    //   name: 'producer-financial',
+    //   component: () => import('../views/FinancialView.vue'),
+    //   meta: { requiresAuth: true }
+    // },
     {
       path: '/produtor/compradores',
       name: 'buyers-management',

@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 md:ml-64">
-    <div class="px-3 md:px-4 py-6">
+    <div class="px-3 md:px-4 pt-16 md:pt-6 pb-6">
       <!-- Header -->
       <div class="mb-8">
         <h1 class="text-3xl font-bold text-slate-900 dark:text-white">
@@ -32,9 +32,23 @@
         </select>
       </div>
 
-      <!-- Loading -->
-      <div v-if="loading" class="flex justify-center items-center py-12">
-        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600"></div>
+      <!-- Loading Skeleton -->
+      <div v-if="loading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div v-for="i in 6" :key="i" class="bg-white dark:bg-slate-800 rounded-lg shadow-sm overflow-hidden animate-pulse">
+          <!-- Skeleton Image -->
+          <div class="aspect-video bg-slate-200 dark:bg-slate-700"></div>
+          <!-- Skeleton Content -->
+          <div class="p-6">
+            <div class="h-5 bg-slate-200 dark:bg-slate-700 rounded w-3/4 mb-3"></div>
+            <div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-full mb-2"></div>
+            <div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-2/3 mb-4"></div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="h-6 bg-slate-200 dark:bg-slate-700 rounded w-24"></div>
+              <div class="h-5 bg-slate-200 dark:bg-slate-700 rounded w-20"></div>
+            </div>
+            <div class="h-10 bg-slate-200 dark:bg-slate-700 rounded w-full"></div>
+          </div>
+        </div>
       </div>
 
       <!-- Empty State -->

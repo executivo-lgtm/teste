@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-slate-50 dark:bg-slate-900 md:ml-64">
-    <div class="p-4 md:p-6">
+    <div class="pt-16 md:pt-6 p-4 md:p-6">
       <div class="mb-8">
         <h1 class="text-xl md:text-2xl font-bold text-slate-900 dark:text-white">Integrações</h1>
         <p class="text-slate-600 dark:text-slate-400 mt-1">Conecte suas ferramentas favoritas</p>
